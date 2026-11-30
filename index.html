@@ -262,6 +262,25 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
 .divider i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.8}
 .chip .cnt{font-size:11px;opacity:.6;font-weight:400;margin-inline-start:2px}
 </style>
+<style>
+/* ===== compact mobile toolbar ===== */
+.fpanel{display:contents}
+.ftoggle{display:none}
+@media(max-width:760px){
+  .toolbar{position:static;padding:10px;gap:8px;flex-wrap:wrap}
+  .toolbar .srch{flex:1;min-width:0}
+  .toolbar .srch input{padding:10px 38px 10px 13px;font-size:14px}
+  .ftoggle{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px;height:42px;color:var(--gold2);font-weight:700;font-size:13.5px;font-family:inherit;cursor:pointer;transition:border-color .25s}
+  .ftoggle.on{border-color:var(--gold)}
+  .toolbar .chips{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}
+  .toolbar .chips::-webkit-scrollbar{display:none}
+  .toolbar .chip{flex:none;padding:7px 14px;font-size:12.5px}
+  .fpanel{display:none;width:100%;flex-wrap:wrap;gap:8px;margin-top:2px}
+  .fpanel.open{display:flex}
+  .fpanel .tsel{flex:1;min-width:0;padding:10px 12px;font-size:13px;border-radius:11px}
+  .fpanel .clearf{margin:0;padding:10px 6px;font-size:12.5px}
+}
+</style>
 </head>
 <body>
 
@@ -366,12 +385,17 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <input id="q" data-ar-ph="دوّر بالاسم أو الماركة أو الموديل..." data-en-ph="Search by name, brand or model..." placeholder="دوّر بالاسم أو الماركة أو الموديل...">
       </div>
+      <button class="ftoggle" id="fToggle" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        <span data-ar="فلاتر" data-en="Filters">فلاتر</span>
+      </button>
       <div class="chips" id="chips">
         <button class="chip on" data-c="" data-ar="الكل" data-en="All">الكل</button>
         <button class="chip" data-c="cars" id="chipCars" data-ar="عربيات" data-en="Cars">عربيات <span class="cnt" id="cntCars"></span></button>
         <button class="chip" data-c="estate" id="chipEstate" data-ar="عقارات" data-en="Real Estate">عقارات <span class="cnt" id="cntEstate"></span></button>
         <button class="chip" data-c="other" data-ar="أخرى" data-en="Other">أخرى <span class="cnt" id="cntOther"></span></button>
       </div>
+      <div class="fpanel" id="fPanel">
       <select class="tsel" id="priceSel">
         <option value="" data-ar="كل الأسعار" data-en="All prices">كل الأسعار</option>
         <option value="0-1000000" data-ar="أقل من مليون جنيه" data-en="Under 1M EGP">أقل من مليون جنيه</option>
@@ -385,6 +409,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
         <option value="desc" data-ar="السعر: من الأعلى للأقل" data-en="Price: high to low">السعر: من الأعلى للأقل</option>
       </select>
       <button class="clearf" id="clearF" data-ar="امسح الفلاتر" data-en="Clear filters">امسح الفلاتر</button>
+      </div>
     </div>
     <div class="rescount" id="resCount"></div>
     <div class="grid" id="grid"></div>
@@ -741,6 +766,8 @@ PRODUCTS.forEach(function(p){_cc[p.cat]=(_cc[p.cat]||0)+1;});
 var _ce=document.getElementById('cntCars');if(_ce)_ce.textContent=_cc.cars;
 var _cs=document.getElementById('cntEstate');if(_cs)_cs.textContent=_cc.estate;
 var _co=document.getElementById('cntOther');if(_co)_co.textContent=_cc.other;
+var fT=document.getElementById('fToggle'), fP=document.getElementById('fPanel');
+fT.onclick=function(){fP.classList.toggle('open');fT.classList.toggle('on');};
 /* ===== boot ===== */
 applyLang();
 var m=location.hash.match(/#p=(\d+)/);
