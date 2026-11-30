@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUSSEIN | حسين - عربيات وعقارات</title>
+<meta name="description" content="معرض حسين: عربيات وعقارات مميزة بصورها وأسعارها. كلمنا واتساب أو اتصال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#d4af37; --gold-2:#f0d060; --black:#0a0a0a; --panel:#151515; --panel-2:#1e1e1e;
+  --text:#f2f2f2; --muted:#a8a8a8; --green:#25d366;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--black);color:var(--text);line-height:1.7}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.95);backdrop-filter:blur(8px);border-bottom:1px solid #2a2a2a}
+.bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand .name{font-size:26px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+.brand .tag{font-size:11px;color:var(--muted);letter-spacing:1px}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.15s}
+.btn-call{background:transparent;color:var(--gold);border-color:var(--gold)}
+.btn-call:hover{background:var(--gold);color:#000}
+.btn-wa{background:var(--green);color:#04240f}
+.btn-wa:hover{filter:brightness(1.1)}
+.btn-lang{background:var(--panel-2);color:var(--text);border-color:#333;font-size:13px;padding:8px 12px}
+
+.hero{max-width:1200px;margin:auto;padding:38px 16px 10px;text-align:center}
+.hero h1{font-size:clamp(26px,4.5vw,44px);font-weight:900}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);margin-top:6px;font-size:15px}
+.hero .count{display:inline-block;margin-top:14px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 18px;font-size:13px;font-weight:700}
+
+.filters{max-width:1200px;margin:22px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--panel);border:1px solid #2c2c2c;color:var(--text);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--gold);color:#000;border-color:var(--gold)}
+.search{flex:1;min-width:180px}
+.search input{width:100%;background:var(--panel);border:1px solid #2c2c2c;border-radius:999px;padding:9px 18px;color:var(--text);font-family:inherit;font-size:14px;outline:none}
+.search input:focus{border-color:var(--gold)}
+
+.grid{max-width:1200px;margin:22px auto 60px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid #242424;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#000}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.3s}
+.card:hover .ph img{transform:scale(1.04)}
+.card .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .cat{align-self:flex-start;font-size:11px;font-weight:700;color:var(--gold);border:1px solid #4a3d12;background:#1c170a;border-radius:999px;padding:2px 10px}
+.card h3{font-size:16px;font-weight:700;line-height:1.5;min-height:2.9em}
+.card .price{color:var(--gold);font-weight:900;font-size:19px}
+.card .more{margin-top:auto;font-size:13px;color:var(--muted)}
+.card .more b{color:var(--text)}
+
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.box{background:var(--panel);border:1px solid #2c2c2c;border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;position:relative}
+.box .close{position:absolute;top:10px;inset-inline-end:12px;z-index:2;background:rgba(0,0,0,.6);border:1px solid #444;color:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.gal-main{aspect-ratio:16/10;background:#000}
+.gal-main img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;padding:10px 14px;overflow-x:auto}
+.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;flex:none;opacity:.7}
+.thumbs img.sel{border-color:var(--gold);opacity:1}
+.detail{padding:6px 20px 22px}
+.detail h2{font-size:21px;font-weight:900;margin-bottom:4px}
+.detail .price{color:var(--gold);font-weight:900;font-size:23px;margin:6px 0 10px}
+.detail .desc{color:#d8d8d8;font-size:14.5px;white-space:pre-wrap;background:var(--panel-2);border-radius:12px;padding:14px 16px}
+.detail .code{color:var(--muted);font-size:12px;margin-top:8px}
+.detail .cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.detail .cta .btn{flex:1;justify-content:center;font-size:15px;padding:12px}
+
+footer{border-top:1px solid #222;background:#0d0d0d;text-align:center;padding:26px 16px 90px;color:var(--muted);font-size:14px}
+footer .name{color:var(--gold);font-weight:900;letter-spacing:3px;font-size:18px}
+footer .phone{color:var(--text);font-weight:700;direction:ltr;display:inline-block}
+
+.float-wa{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;background:var(--green);color:#04240f;border-radius:999px;padding:13px 20px;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.5);display:flex;gap:8px;align-items:center}
+
+.empty{text-align:center;color:var(--muted);padding:50px 0;grid-column:1/-1}
+
+/* ===== order form ===== */
+.btn-order{background:var(--gold);color:#000}
+.btn-order:hover{filter:brightness(1.1)}
+#orderModal .box{max-width:480px}
+.of{padding:18px 22px 24px}
+.of h2{font-size:20px;font-weight:900;margin-bottom:4px}
+.of .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.of label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:var(--gold-2)}
+.of input[type=text],.of input[type=tel]{width:100%;background:var(--panel-2);border:1px solid #333;border-radius:10px;padding:11px 14px;color:var(--text);font-family:inherit;font-size:15px;outline:none}
+.of input:focus{border-color:var(--gold)}
+.of .consent{display:flex;gap:9px;align-items:flex-start;background:#1c170a;border:1px solid #4a3d12;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:12.5px;color:#d8d8d8}
+.of .consent input{margin-top:3px;accent-color:var(--gold);width:16px;height:16px;flex:none}
+.of .err{color:#ff8a8a;font-size:13px;margin-top:8px;min-height:18px}
+.of .submit{width:100%;margin-top:12px;justify-content:center;font-size:16px;padding:13px}
+.of .done{text-align:center;padding:30px 10px 10px}
+.of .done .big{font-size:44px}
+.of .done h3{font-size:19px;margin:8px 0 4px}
+.of .done p{color:var(--muted);font-size:14px}
+.of .done .btn{margin-top:16px;width:100%;justify-content:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <span class="name">HUSSEIN</span>
+      <span class="tag">Dream • Design • Build</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-lang" id="langBtn" onclick="toggleLang()">EN</button>
+      <button class="btn btn-order" onclick="openOrder()" data-i18n="order">سجّل طلبك</button>
+      <a class="btn btn-call" href="tel:+201101751494">📞 <span data-i18n="call">اتصال</span></a>
+      <a class="btn btn-wa" id="topWa" href="#" target="_blank" rel="noopener">واتساب</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1 data-i18n="hero">عربيات وعقارات <span>مميزة</span> في مكان واحد</h1>
+  <p data-i18n="heroSub">بصّ على كل المنتجات بالصور والأسعار، وأي حاجة تعجبك كلّمنا على طول</p>
+  <span class="count" id="countTxt"></span>
+</section>
+
+<div class="filters">
+  <button class="chip active" data-cat="all" data-i18n="fAll">الكل</button>
+  <button class="chip" data-cat="cars" data-i18n="fCars">سيارات</button>
+  <button class="chip" data-cat="estate" data-i18n="fEstate">عقارات</button>
+  <button class="chip" data-cat="other" data-i18n="fOther">أخرى</button>
+  <div class="search"><input id="q" type="search" data-i18n-ph="search" placeholder="ابحث باسم المنتج..."></div>
+</div>
+
+<main class="grid" id="grid"></main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="box">
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="gal-main"><img id="mImg" alt=""></div>
+    <div class="thumbs" id="mThumbs"></div>
+    <div class="detail">
+      <h2 id="mTitle"></h2>
+      <div class="price" id="mPrice"></div>
+      <div class="desc" id="mDesc"></div>
+      <div class="code" id="mCode"></div>
+      <div class="cta">
+        <button class="btn btn-order" id="mOrder" onclick=""></button>
+        <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener"></a>
+        <a class="btn btn-call" href="tel:+201101751494" id="mCall"></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="orderModal" style="z-index:110" onclick="if(event.target===this)closeOrder()">
+  <div class="box">
+    <button class="close" onclick="closeOrder()">✕</button>
+    <div class="of" id="orderFormView">
+      <h2 data-i18n="ofTitle">سجّل طلبك</h2>
+      <div class="sub" data-i18n="ofSub">سيب بياناتك وهنتواصل معاك في أقرب وقت</div>
+      <label data-i18n="ofName">الاسم الثلاثي</label>
+      <input type="text" id="ofName" autocomplete="name">
+      <label data-i18n="ofPhone">رقم الموبايل</label>
+      <input type="tel" id="ofPhone" placeholder="01xxxxxxxxx" autocomplete="tel" style="direction:ltr;text-align:end">
+      <label data-i18n="ofProduct">المنتج المطلوب</label>
+      <input type="text" id="ofProduct">
+      <div class="consent">
+        <input type="checkbox" id="ofConsent">
+        <span data-i18n="ofConsent">أوافق على استخدام بياناتي (الاسم ورقم الموبايل والمنتج المطلوب) للتواصل معايا بخصوص طلبي فقط، وممكن مشاركتها مع الجهة المسؤولة عن البيع لاستكمال الطلب.</span>
+      </div>
+      <div class="err" id="ofErr"></div>
+      <button class="btn btn-order submit" id="ofSubmit" onclick="submitOrder()" data-i18n="ofSend">إرسال الطلب</button>
+    </div>
+    <div class="of done" id="orderDoneView" style="display:none">
+      <div class="big">✅</div>
+      <h3 data-i18n="ofDoneT">طلبك وصل!</h3>
+      <p data-i18n="ofDoneP">هنتواصل معاك في أقرب وقت. لو حابب، تقدر تكمّل على واتساب:</p>
+      <a class="btn btn-wa" id="ofWa" href="#" target="_blank" rel="noopener">💬 واتساب</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="name">HUSSEIN</div>
+  <div data-i18n="foot">للحجز والاستفسار اتصل أو ابعت واتساب على</div>
+  <div class="phone">0110 175 1494</div>
+  <div style="margin-top:8px;font-size:12px">Dream • Design • Build</div>
+</footer>
+
+<a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener">💬 واتساب</a>
+
+<script>
+const PHONE = '201101751494';
+const PHONE_SHOW = '01101751494';
+const GFORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe9Wk2De2jlM9f6gjXUB4mQW3G_dqHdV9C2Xj11-ji3EY_WuQ/formResponse';
+const GFORM_ENTRIES = { name:'entry.1562205059', phone:'entry.1609702725', product:'entry.1956117431' };
+const PRODUCTS = [{"id": 192, "title": "Mercedes Glc300 2026", "price": "5,500,000", "desc": "Mercedes Glc300 Amg Nigh package 4 Matic Model 2026 20,000Km 2000Cc 255Hp Headup display Voice control Keyless entry Start engine Wireless charging Apple CarPlay W android auto كراسي تسخين وميموري فتحة سقف بانوراما امبينت لايت سماعات برومستر تكيف 4 زون شنطة كهرباء جنوط 20 انش استيراد عليها بروتكشن رخصه 4/2029 مرور قنا", "cat": "cars", "imgs": ["images/192-1.jpg", "images/192-2.jpg", "images/192-3.jpg", "images/192-4.jpg", "images/192-5.jpg", "images/192-6.jpg", "images/192-7.jpg", "images/192-8.jpg", "images/192-9.jpg", "images/192-10.jpg", "images/192-11.jpg", "images/192-12.jpg", "images/192-13.jpg", "images/192-14.jpg", "images/192-15.jpg"]}, {"id": 191, "title": "RENAULT MEGANE", "price": "875,000", "desc": "RENAULT MEGANE Dynamic Model 2023 130,000Km 1600Cc 115Hp Keyless entry Start engine Apple CarPlay W android auto Abs w Ebd تكيف خلفي ومخارج شواحن شاشة 7 بوصه جنوط 16 انش حساسات ركن اماميه وخلفيه لون اسود وفرش اسود رخصه 6/2029 القاهرة الجديدة", "cat": "cars", "imgs": ["images/191-1.jpg", "images/191-2.jpg", "images/191-3.jpg", "images/191-4.jpg", "images/191-5.jpg", "images/191-6.jpg", "images/191-7.jpg", "images/191-8.jpg", "images/191-9.jpg", "images/191-10.jpg", "images/191-11.jpg", "images/191-12.jpg", "images/191-13.jpg"]}, {"id": 190, "title": "Mercedes Gla200", "price": "3,250,000", "desc": "Mercedes Gla200 Amg Heavy loaded Model 2026 9,000Km 1400cc turbo 163Hp Head up display Keyless entry Start engine Wireless charging فتحة سقف بانوراما كراسي كهرباء وميموري كراسي تسخين امبينت لايت سماعات برومستر جنوط 20 انش شنطه كهرباء استيراد رخصه 8/2028مرور العجوزه عليها بروتكشين", "cat": "cars", "imgs": ["images/190-1.jpg", "images/190-2.jpg", "images/190-3.jpg", "images/190-4.jpg", "images/190-5.jpg", "images/190-6.jpg", "images/190-7.jpg", "images/190-8.jpg", "images/190-9.jpg", "images/190-10.jpg", "images/190-11.jpg", "images/190-12.jpg", "images/190-13.jpg", "images/190-14.jpg", "images/190-15.jpg"]}, {"id": 189, "title": "Mercedes Glc 300 2027", "price": "6,300,000", "desc": "Mercedes Glc 300 4Matic Amg Zeroo Model 2027 2000Cc Turbo 255Hp 295Nm Start engine Keyless entry Wireless charging Apple CarPlay W android auto Cruise Control Traction Control Voice Control فتحة سقف بانوراما كراسي كهرباء وميموري كراسي تسخين سماعات برومستر امينت لايت بلس هيدب ديسبلاي تكيف 4 زون شنطه كهرباء جنوط 19 انش", "cat": "cars", "imgs": ["images/189-1.jpg", "images/189-2.jpg", "images/189-3.jpg", "images/189-4.jpg", "images/189-5.jpg", "images/189-6.jpg", "images/189-7.jpg", "images/189-8.jpg", "images/189-9.jpg", "images/189-10.jpg", "images/189-11.jpg", "images/189-12.jpg", "images/189-13.jpg", "images/189-14.jpg"]}, {"id": 188, "title": "Porsche macan T", "price": "5,500,000", "desc": "Porsche macan T Wakel Model 2026 18,000Km 2000Cc Turbo 265Hp Traction Control Cruise Control Start engine key Keyless entry Apple CarPlay w android Auto فتحة سقف بانوراما كراسي تسخين كراسي كهرباء وميموري شنطه كهرباء تكيف خلفي ومخارج شواحن جنوط 21 انش رخصه 10/2028 مرور التجمع عليها طبقه حمايه", "cat": "cars", "imgs": ["images/188-1.jpg", "images/188-2.jpg", "images/188-3.jpg", "images/188-4.jpg", "images/188-5.jpg", "images/188-6.jpg", "images/188-7.jpg", "images/188-8.jpg", "images/188-9.jpg", "images/188-10.jpg", "images/188-11.jpg", "images/188-12.jpg", "images/188-13.jpg", "images/188-14.jpg", "images/188-15.jpg", "images/188-16.jpg", "images/188-17.jpg", "images/188-18.jpg"]}, {"id": 187, "title": "Kia X ceed", "price": "1,380,000", "desc": "Kia X ceed Model 2024 25,000Km 1500cc turbo 160Hp Start engine Keyless entry Apple CarPlay W android auto Voice control سقف بانوراما تكيف خلفي شنطة كهرباء مخارج شواحن اماميه وخلفيه جنوط 18 انش لون اخضر فرش اسود رخصة 8/2027مرور النزهه", "cat": "cars", "imgs": ["images/187-1.jpg", "images/187-2.jpg", "images/187-3.jpg", "images/187-4.jpg", "images/187-5.jpg", "images/187-6.jpg", "images/187-7.jpg", "images/187-8.jpg", "images/187-9.jpg", "images/187-10.jpg", "images/187-11.jpg", "images/187-12.jpg", "images/187-13.jpg", "images/187-14.jpg", "images/187-15.jpg"]}, {"id": 183, "title": "Bmw M850i", "price": "6,500,000", "desc": "Bmw M850i Convertible Model 2020 27,000Km 4,400Cc twin turbo 530Hp. V8 750Nm Wireless charger Paddle shift Drive mode Adaptive control Keyless entry Bowers&wilkins sound system هيدب ديسبلاي امبينت لايت كراسي كهرباء وميموري كراسي تسخين شنطة كهرباء جنوط 20 انش وكيل. صيانات توكيل رخصه 5/2027 القاهرة الجديدة لون اسود فرش احمر", "cat": "cars", "imgs": ["images/183-1.jpg", "images/183-2.jpg", "images/183-3.jpg", "images/183-4.jpg", "images/183-5.jpg", "images/183-6.jpg", "images/183-7.jpg", "images/183-8.jpg", "images/183-9.jpg", "images/183-10.jpg", "images/183-11.jpg", "images/183-12.jpg", "images/183-13.jpg"]}, {"id": 182, "title": "Range Rover Discovery", "price": "4,500,000", "desc": "Range Rover sport Discovery P300e hybrid Model 2025 3,000Km 1500Cc turbo 300Hp Start engine Keyless entry Wireless charging Apple CarPlay W android auto Lane assistant Voice control Merdian sound system فتحة سقف بانوراما تكيف خلفي كراسي تسخين كراسي كهرباء وميموري مخارج شواحن اماميه وخلفيه شنطه كهرباء جنوط 20 انش شنطه كهرباء لون جراي فرش اسود", "cat": "cars", "imgs": ["images/182-1.jpg", "images/182-2.jpg", "images/182-3.jpg", "images/182-4.jpg", "images/182-5.jpg", "images/182-6.jpg", "images/182-7.jpg", "images/182-8.jpg", "images/182-9.jpg", "images/182-10.jpg", "images/182-11.jpg", "images/182-12.jpg", "images/182-13.jpg", "images/182-14.jpg", "images/182-15.jpg", "images/182-16.jpg", "images/182-17.jpg", "images/182-18.jpg"]}, {"id": 178, "title": "Range Rover Evoque", "price": "4,250,000", "desc": "Range Rover Evoque P160 Hoxton Edition Wakel Model 2026 Zeroo Fully loaded 1500cc turbo 160HP Keyless entery voice assist Wireless charger Adaptive Cruise Control Active Brake Assist Meridian sound system سقف بانوراما بالكامل جنوط 20 انش كراسي كهرباء وميموري هيدب ديسبلاي تكيف خلفي شنطه كهرباء كاميرا 360 سينسور 360 لون ناردو جراي فرش اوف وايت", "cat": "cars", "imgs": ["images/178-1.jpg", "images/178-2.jpg", "images/178-3.jpg", "images/178-4.jpg", "images/178-5.jpg", "images/178-6.jpg", "images/178-7.jpg", "images/178-8.jpg", "images/178-9.jpg", "images/178-10.jpg", "images/178-11.jpg", "images/178-12.jpg", "images/178-13.jpg", "images/178-14.jpg"]}, {"id": 175, "title": "Jeep Cherokee", "price": "4,900,000", "desc": "Jeep Cherokee limited Model 2024 Wakel 1,700Km 3600Cc V6 Drive: 4x4 Drive mode Cruise control Traction control Voice Control Keyless entry Start engine 7seats Apple CarPlay w Android auto كراسي كهرباء وميموري كراسي تسخين طاره تسخين سقف بانوراما جنوط 20انش سامعات Alpine تكيف خلفي لون كحلي فرش اسود رخصه لحد 3/", "cat": "cars", "imgs": ["images/175-1.jpg", "images/175-2.jpg", "images/175-3.jpg", "images/175-4.jpg", "images/175-5.jpg", "images/175-6.jpg", "images/175-7.jpg", "images/175-8.jpg", "images/175-9.jpg", "images/175-10.jpg", "images/175-11.jpg", "images/175-12.jpg", "images/175-13.jpg"]}, {"id": 171, "title": "Jeep Cherokee limited", "price": "4,900,000", "desc": "Model 2024 12,000Km 3600Cc V6 Drive: 4x4 Drive mode Cruise control Traction control Voice Control Keyless entry Start engine 7seats Apple CarPlay w Android auto كراسي كهرباء وميموري كراسي تسخين طاره تسخين سقف بانوراما جنوط 20انش سامعات Alpine كراسي جلد فبريكا بالكامل مرور المقطم", "cat": "cars", "imgs": ["images/171-1.jpg", "images/171-2.jpg", "images/171-3.jpg", "images/171-4.jpg", "images/171-5.jpg", "images/171-6.jpg", "images/171-7.jpg", "images/171-8.jpg", "images/171-9.jpg", "images/171-10.jpg", "images/171-11.jpg", "images/171-12.jpg", "images/171-13.jpg", "images/171-14.jpg", "images/171-15.jpg", "images/171-16.jpg"]}, {"id": 166, "title": "Range Rover Evoque", "price": "4,250,000", "desc": "Range Rover Evoque P160 R-Dynamic Hoxton Edition Wakel Model 2026 Zeroo Fully loaded 1500cc turbo 160HP Keyless entery voice assist Wireless charger Adaptive Cruise Control Active Brake Assist Meridian sound system سقف بانوراما بالكامل جنوط 20 انش كراسي كهرباء وميموري هيدب ديسبلاي تكيف خلفي شنطه كهرباء كاميرا 360 سينسور 360 لون اسود فرش اوف وايت في اسود", "cat": "cars", "imgs": ["images/166-1.jpg", "images/166-2.jpg", "images/166-3.jpg", "images/166-4.jpg", "images/166-5.jpg", "images/166-6.jpg", "images/166-7.jpg", "images/166-8.jpg", "images/166-9.jpg", "images/166-10.jpg", "images/166-11.jpg", "images/166-12.jpg", "images/166-13.jpg", "images/166-14.jpg", "images/166-15.jpg", "images/166-16.jpg"]}, {"id": 161, "title": "شقة بكمبوند الرحاب", "price": "8,500,000", "desc": "مجموعة 11 بجانب السوق القديم 136 متر دور ارضي ثلاث غرف نوم ثلاث حمامات غرفه مستر بالحمام والدريسنج تشطيب الترا سوبر لوكس جاهزه استلام فوري وتنازل في طلعت مصطفي", "cat": "estate", "imgs": ["images/161-1.jpg", "images/161-2.jpg", "images/161-3.jpg", "images/161-4.jpg", "images/161-5.jpg", "images/161-6.jpg", "images/161-7.jpg", "images/161-8.jpg", "images/161-9.jpg", "images/161-10.jpg", "images/161-11.jpg"]}, {"id": 158, "title": "Mercedes Benz Glc43", "price": "8,250,000", "desc": "AMG Night package Model 2026 Zeroo 2000Cc turbocharged 421Hp 500 Nm Torque Bucket seat Keyless entry Burmester®️ Sound Apple CarPlay and Android Auto. 4MATIC+ All-Wheel Drive سقف بانوراما هيدب ديسبلاي تكيف 4 زون كراسي تسخين وميموري جنوط 21 انش كاميرا 360° لون اسود فرش اسود", "cat": "cars", "imgs": ["images/158-1.jpg", "images/158-2.jpg", "images/158-3.jpg", "images/158-4.jpg", "images/158-5.jpg", "images/158-6.jpg", "images/158-7.jpg", "images/158-8.jpg", "images/158-9.jpg", "images/158-10.jpg", "images/158-11.jpg", "images/158-12.jpg", "images/158-13.jpg", "images/158-14.jpg"]}, {"id": 157, "title": "Porsche Cayenne coupe", "price": "8,000,000", "desc": "Porsche Cayenne coupe Model 2024 41,000Km 3.0-liter turbocharged V6 348Hp Apple CarPlay and Android Auto Keyless entry Bose sound system Lane change Assist سقف بانوراما بالكامل كراسي تسخين وميموري تكيف خلفي شنطه كهرباء جنوط 21انش كاميرا 360° لون ناردو جراي فرش احمر عليها طبقه حمايه", "cat": "cars", "imgs": ["images/157-1.jpg", "images/157-2.jpg", "images/157-3.jpg", "images/157-4.jpg", "images/157-5.jpg", "images/157-6.jpg", "images/157-7.jpg", "images/157-8.jpg", "images/157-9.jpg", "images/157-10.jpg", "images/157-11.jpg", "images/157-12.jpg", "images/157-13.jpg"]}, {"id": 156, "title": "Range Rover sport", "price": "11,250,000", "desc": "Range Rover sport P 360 SE Model 2026 Zero 3.0-liter turbocharged 355Hp Air suspension blind spot assist Lane assist Meridian sound system Keyless entry Wireless Charging ابواب شفط هيدب ديسبلاي تكيف 4 زون سقف بانوراما كراسي كهرباء امامية وخلفيه كراسي تسخين و ميموري شنطه كهرباء شاشه 13 انش ثلاجه جنوط 22انش كاميرا 360° Borasco grey X Burgundy", "cat": "cars", "imgs": ["images/156-1.jpg", "images/156-2.jpg", "images/156-3.jpg", "images/156-4.jpg", "images/156-5.jpg", "images/156-6.jpg", "images/156-7.jpg", "images/156-8.jpg", "images/156-9.jpg", "images/156-10.jpg", "images/156-11.jpg", "images/156-12.jpg", "images/156-13.jpg"]}, {"id": 154, "title": "Bestune NAT Pro", "price": "1,000,000", "desc": "Bestune NAT Pro Model 2025 Zeroo 163 Hp Drive mode Cruise control Traction Control تحكم بالطاره جنوط 17 انش تكيف خلفي باب خلفي أوتوماتيك مدي البطاريه 425كم في الشاحنه شحن سريع Dc لون ابيض فرش اسود السعر شامل - محطة شحن منزلي - ضمان ٦ سنين علي البطارية من الوكيل - ضمان ٣ سنين علي السيارة من مركز صيانة معتمد من الوكيل", "cat": "cars", "imgs": ["images/154-1.jpg", "images/154-2.jpg", "images/154-3.jpg", "images/154-4.jpg", "images/154-5.jpg", "images/154-6.jpg", "images/154-7.jpg", "images/154-8.jpg", "images/154-9.jpg", "images/154-10.jpg", "images/154-11.jpg", "images/154-12.jpg", "images/154-13.jpg", "images/154-14.jpg", "images/154-15.jpg", "images/154-16.jpg", "images/154-17.jpg"]}, {"id": 152, "title": "Mercedes A200 Hatchback", "price": "2,350,000", "desc": "Mercedes A200 Hatchback AMG facelift Model 2024 66,000Km 1400Cc turbo 164 Hp Night package Keyless entry Rear Camera 180P arking sensors LED high performance سقف بانوراما امبينت لايت جنوط 19 انش وايرليس تشارجر لون سلفر فرش اسود رخصه سنتين لة", "cat": "cars", "imgs": ["images/152-1.jpg", "images/152-2.jpg", "images/152-3.jpg", "images/152-4.jpg", "images/152-5.jpg", "images/152-6.jpg", "images/152-7.jpg", "images/152-8.jpg", "images/152-9.jpg", "images/152-10.jpg", "images/152-11.jpg", "images/152-12.jpg", "images/152-13.jpg"]}, {"id": 146, "title": "porsche macan t", "price": "6,000,000", "desc": "porsche macan t Zerooo Model 2026 Wakil 2000cc turbo 261 hp Adaptive air suspension Start engine Keyless entry Panoramic roof كراسي ميموري وتسخين جنوط اسبايدر 20 انش تكيف خلفي لون اسود فرش احمر", "cat": "cars", "imgs": ["images/146-1.jpg", "images/146-2.jpg", "images/146-3.jpg", "images/146-4.jpg", "images/146-5.jpg", "images/146-6.jpg", "images/146-7.jpg", "images/146-8.jpg", "images/146-9.jpg"]}, {"id": 141, "title": "Mercedes GLE 450", "price": "7,000,000", "desc": "4-Matic AMG Model 2026 Zero وكيل سماعات بروميستر", "cat": "cars", "imgs": ["images/141-1.jpg", "images/141-2.jpg", "images/141-3.jpg", "images/141-4.jpg", "images/141-5.jpg", "images/141-6.jpg", "images/141-7.jpg", "images/141-8.jpg"]}, {"id": 140, "title": "قطعه ارض بالشيخ زايد", "price": "50,000,000", "desc": "كومبوند الخمائل الهضبه مساحه الارض 585 متر", "cat": "estate", "imgs": ["images/140-1.jpg", "images/140-2.jpg", "images/140-3.jpg", "images/140-4.jpg", "images/140-5.jpg", "images/140-6.jpg", "images/140-7.jpg", "images/140-8.jpg"]}, {"id": 137, "title": "Mercedes E200", "price": "6,100,000", "desc": "Exclusive Model 2026 Fully loaded Zeroo تريبل اسكرين", "cat": "cars", "imgs": ["images/137-1.jpg", "images/137-2.jpg", "images/137-3.jpg", "images/137-4.jpg", "images/137-5.jpg", "images/137-6.jpg", "images/137-7.jpg", "images/137-8.jpg", "images/137-9.jpg", "images/137-10.jpg", "images/137-11.jpg", "images/137-12.jpg"]}, {"id": 128, "title": "Mercedes V300", "price": "6,850,000", "desc": "Exclusive LWB Model 2026 Zero 2000Cc 237Hp 9-Speed Auto", "cat": "cars", "imgs": ["images/128-1.jpg", "images/128-2.jpg", "images/128-3.jpg", "images/128-4.jpg", "images/128-5.jpg", "images/128-6.jpg", "images/128-7.jpg", "images/128-8.jpg", "images/128-9.jpg", "images/128-10.jpg", "images/128-11.jpg", "images/128-12.jpg"]}, {"id": 125, "title": "Can-Am Ryker", "price": "600,000", "desc": "Model 2023 900cc 20000km 3clinder Automatic CVT 82Hp", "cat": "other", "imgs": ["images/125-1.jpg", "images/125-2.jpg", "images/125-3.jpg", "images/125-4.jpg", "images/125-5.jpg", "images/125-6.jpg", "images/125-7.jpg", "images/125-8.jpg", "images/125-9.jpg", "images/125-10.jpg"]}, {"id": 116, "title": "Apartment at zed east", "price": "15,500,000", "desc": "Under market price Bua 165 sqm Garden 80 sqm 3 bedrooms", "cat": "estate", "imgs": ["images/116-1.jpg"]}, {"id": 115, "title": "Townhouse Solana West", "price": "27,000,000", "desc": "🏡 Townhouse for Sale in Solana West, developed by Ora Development. 📍 Location: New Zayed City, part of West Cairo, Egypt. ✨ Unit Details: •Type: *Townhouse Corner* • Built-up Area: 249 sqm • Land Area: 366 sqm • Garden Area: 74 sqm مساحه الارض 366 متر مساحه المباني 249 متر الجاردن 74 متر المقدم :17,290,000 متبقي 9,709,000 اقساط ربع سنوي بقيمه 416,000 علي خمس سنين استلام", "cat": "estate", "imgs": ["images/115-1.jpg"]}, {"id": 111, "title": "Mercedes GLS 580 Black", "price": "9,900,000", "desc": "Model 2026 Zeroo 4000cc V8 510hp وكيل", "cat": "cars", "imgs": ["images/111-1.jpg", "images/111-2.jpg", "images/111-3.jpg", "images/111-4.jpg", "images/111-5.jpg", "images/111-6.jpg", "images/111-7.jpg", "images/111-8.jpg", "images/111-9.jpg", "images/111-10.jpg"]}, {"id": 110, "title": "2026 Mercedes GLE53 AMG", "price": "8,700,000", "desc": "Model 2026 Zero وكيل 3000cc AMG 6 Cylinders 429 HP", "cat": "cars", "imgs": ["images/110-1.jpg", "images/110-2.jpg", "images/110-3.jpg", "images/110-4.jpg", "images/110-5.jpg", "images/110-6.jpg", "images/110-7.jpg", "images/110-8.jpg", "images/110-9.jpg"]}, {"id": 109, "title": "Mercedes Cla 200", "price": "3,000,000", "desc": "Mercedes Cla 200 Model 2026 Zero 1300cc turbo 163 Hp وكيل كراسي كهرباء وميموري امبينت لايت سقف بانوراما جنوط 18انش لون اسود فرش اسود", "cat": "cars", "imgs": ["images/109-1.jpg", "images/109-2.jpg", "images/109-3.jpg", "images/109-4.jpg", "images/109-5.jpg", "images/109-6.jpg", "images/109-7.jpg", "images/109-8.jpg", "images/109-9.jpg", "images/109-10.jpg"]}, {"id": 91, "title": "Jaguar F-pace", "price": "4,500,000", "desc": "R-dynamic Model 2024 14000km 2000cc Hp 246 P300 Wakel MTI", "cat": "cars", "imgs": ["images/91-1.jpg", "images/91-2.jpg", "images/91-3.jpg", "images/91-4.jpg", "images/91-5.jpg", "images/91-6.jpg", "images/91-7.jpg", "images/91-8.jpg", "images/91-9.jpg", "images/91-10.jpg", "images/91-11.jpg"]}, {"id": 74, "title": "شقة في مدينتي", "price": "4,200,000", "desc": "شقة في مدينتي B 12 الدور الارضي مساحة : 92متر ٢غرف نوم +رسيبشن قطعتين+حمام ومطبخ باقي عليها 4 اقساط سنوية بقيمة 1,600,000 كل سنة 400الف اجمالي الشقه بعد الاقساط 5,800,000 استلام فورى", "cat": "estate", "imgs": ["images/74-1.jpg", "images/74-2.jpg", "images/74-3.jpg", "images/74-4.jpg", "images/74-5.jpg", "images/74-6.jpg", "images/74-7.jpg", "images/74-8.jpg", "images/74-9.jpg", "images/74-10.jpg", "images/74-11.jpg", "images/74-12.jpg"]}, {"id": 21, "title": "محل ميراج", "price": "85,000,000", "desc": "الميراچ مول التجمع الاول علي طريق السويس الدور الارضي مساحه ٢٥٧ متر واجهه ٢١ متر", "cat": "estate", "imgs": ["images/21-1.jpg", "images/21-2.jpg", "images/21-3.jpg", "images/21-4.jpg", "images/21-5.jpg", "images/21-6.jpg", "images/21-7.jpg", "images/21-8.jpg", "images/21-9.jpg", "images/21-10.jpg", "images/21-11.jpg"]}, {"id": 20, "title": "عيادة بيڤيرلي هيلز", "price": "9,200,000", "desc": "الشيخ زايد Wmc beverly hills sheikh zayed ٧٠ متر غرفتين و حمام", "cat": "estate", "imgs": ["images/20-1.jpg", "images/20-2.jpg", "images/20-3.jpg", "images/20-4.jpg", "images/20-5.jpg", "images/20-6.jpg", "images/20-7.jpg", "images/20-8.jpg"]}];
+
+const I18N = {
+  ar: {call:'اتصال', hero:'عربيات وعقارات <span>مميزة</span> في مكان واحد', heroSub:'بصّ على كل المنتجات بالصور والأسعار، وأي حاجة تعجبك كلّمنا على طول',
+    fAll:'الكل', fCars:'سيارات', fEstate:'عقارات', fOther:'أخرى', search:'ابحث باسم المنتج...',
+    count:n=>n+' منتج متاح', details:'التفاصيل والصور', interested:t=>'أنا مهتم بـ '+t,
+    askOnWa:'اسأل على واتساب', callNow:'اتصل دلوقتي', foot:'للحجز والاستفسار اتصل أو ابعت واتساب على',
+    code:c=>'كود المنتج: '+c, empty:'مفيش نتائج مطابقة', egp:'جنيه',
+    catNames:{cars:'سيارة', estate:'عقار', other:'أخرى'},
+    order:'سجّل طلبك', ofTitle:'سجّل طلبك', ofSub:'سيب بياناتك وهنتواصل معاك في أقرب وقت', ofName:'الاسم الثلاثي',
+    ofPhone:'رقم الموبايل', ofProduct:'المنتج المطلوب', ofSend:'إرسال الطلب', ofDoneT:'طلبك وصل!',
+    ofConsent:'أوافق على استخدام بياناتي (الاسم ورقم الموبايل والمنتج المطلوب) للتواصل معايا بخصوص طلبي فقط، وممكن مشاركتها مع الجهة المسؤولة عن البيع لاستكمال الطلب.',
+    ofDoneP:'هنتواصل معاك في أقرب وقت. لو حابب، تقدر تكمّل على واتساب:',
+    errName:'اكتب اسمك الثلاثي', errPhone:'اكتب رقم موبايل صحيح (01xxxxxxxxx)', errProduct:'اكتب المنتج المطلوب',
+    errConsent:'لازم توافق على استخدام البيانات عشان نقدر نتواصل معاك', errSend:'حصلت مشكلة في الإرسال. جرّب تاني أو ابعتلنا واتساب.'},
+  en: {call:'Call', hero:'Selected <span>cars & properties</span> in one place', heroSub:'Browse every product with photos and prices, and contact us directly',
+    fAll:'All', fCars:'Cars', fEstate:'Properties', fOther:'Other', search:'Search by name...',
+    count:n=>n+' items available', details:'Details & photos', interested:t=>"I'm interested in "+t,
+    askOnWa:'Ask on WhatsApp', callNow:'Call now', foot:'For booking and inquiries call or WhatsApp',
+    code:c=>'Product code: '+c, empty:'No matching results', egp:'EGP',
+    catNames:{cars:'Car', estate:'Property', other:'Other'},
+    order:'Place a request', ofTitle:'Place your request', ofSub:'Leave your details and we will contact you shortly', ofName:'Full name (three parts)',
+    ofPhone:'Mobile number', ofProduct:'Requested product', ofSend:'Send request', ofDoneT:'Request received!',
+    ofConsent:'I agree that my data (name, mobile number and requested product) will be used only to contact me about my request and may be shared with the party responsible for the sale to complete it.',
+    ofDoneP:'We will contact you soon. You can also continue on WhatsApp:',
+    errName:'Please enter your full three-part name', errPhone:'Enter a valid mobile number (01xxxxxxxxx)', errProduct:'Enter the requested product',
+    errConsent:'Please accept the data-use consent so we can contact you', errSend:'Something went wrong. Please try again or message us on WhatsApp.'}
+};
+let lang = 'ar';
+let cat = 'all';
+let query = '';
+
+const grid = document.getElementById('grid');
+const $ = id => document.getElementById(id);
+
+function waLink(msg){ return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg); }
+
+function t(k){ return I18N[lang][k]; }
+
+function render(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
+  $('countTxt').textContent = t('count')(PRODUCTS.length);
+  $('langBtn').textContent = lang==='ar' ? 'EN' : 'عربي';
+  const hello = lang==='ar' ? 'أهلاً، عايز أسأل عن المنتجات المتاحة' : 'Hello, I would like to ask about the available items';
+  $('topWa').href = waLink(hello); $('floatWa').href = waLink(hello);
+  draw();
+}
+
+function matches(p){
+  if (cat!=='all' && p.cat!==cat) return false;
+  if (query && !p.title.toLowerCase().includes(query)) return false;
+  return true;
+}
+
+function draw(){
+  grid.innerHTML = '';
+  const list = PRODUCTS.filter(matches);
+  if(!list.length){ grid.innerHTML = '<div class="empty">'+t('empty')+'</div>'; return; }
+  for(const p of list){
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.onclick = ()=>openModal(p.id);
+    el.innerHTML =
+      '<div class="ph"><img loading="lazy" src="'+p.imgs[0]+'" alt=""></div>'+
+      '<div class="info">'+
+        '<span class="cat">'+t('catNames')[p.cat]+'</span>'+
+        '<h3>'+esc(p.title)+'</h3>'+
+        '<div class="price">'+p.price+' '+t('egp')+'</div>'+
+        '<div class="more"><b>'+t('details')+'</b> ←</div>'+
+      '</div>';
+    grid.appendChild(el);
+  }
+}
+
+function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+
+function openModal(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  $('mTitle').textContent = p.title;
+  $('mPrice').textContent = p.price+' '+t('egp');
+  $('mDesc').textContent = p.desc;
+  $('mCode').textContent = t('code')('#'+p.id);
+  const msg = t('interested')(p.title)+' (#'+p.id+')';
+  $('mWa').textContent = '💬 '+t('askOnWa'); $('mWa').href = waLink(msg);
+  $('mOrder').textContent = '📝 '+t('order'); $('mOrder').onclick = ()=>openOrder(p);
+  $('mCall').textContent = '📞 '+t('callNow')+': '+PHONE_SHOW;
+  const main = $('mImg'), th = $('mThumbs');
+  th.innerHTML = '';
+  const setMain = i => { main.src=p.imgs[i];
+    [...th.children].forEach((c,j)=>c.classList.toggle('sel', j===i)); };
+  p.imgs.forEach((src,i)=>{
+    const im = document.createElement('img');
+    im.loading='lazy'; im.src=src;
+    im.onclick=()=>setMain(i);
+    th.appendChild(im);
+  });
+  setMain(0);
+  $('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){ $('modal').classList.remove('open'); document.body.style.overflow=''; }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+document.querySelectorAll('.chip').forEach(c=>{
+  c.onclick=()=>{ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active'); cat=c.dataset.cat; draw(); };
+});
+$('q').addEventListener('input', e=>{ query=e.target.value.trim().toLowerCase(); draw(); });
+
+function toggleLang(){ lang = lang==='ar' ? 'en' : 'ar'; render(); }
+
+/* ===== order form ===== */
+let orderProduct = null;
+function openOrder(p){
+  orderProduct = p || null;
+  $('orderFormView').style.display=''; $('orderDoneView').style.display='none';
+  $('ofErr').textContent='';
+  $('ofProduct').value = p ? (p.title+' (#'+p.id+')') : '';
+  $('orderModal').classList.add('open');
+}
+function closeOrder(){ $('orderModal').classList.remove('open'); }
+
+function submitOrder(){
+  const name = $('ofName').value.trim();
+  const phone = $('ofPhone').value.trim().replace(/[\s-]/g,'');
+  const product = $('ofProduct').value.trim();
+  const err = $('ofErr');
+  if (name.split(/\s+/).filter(Boolean).length < 3){ err.textContent = t('errName'); return; }
+  if (!/^(\+?20)?01[0-9]{9}$/.test(phone)){ err.textContent = t('errPhone'); return; }
+  if (!product){ err.textContent = t('errProduct'); return; }
+  if (!$('ofConsent').checked){ err.textContent = t('errConsent'); return; }
+  err.textContent = '';
+  $('ofSubmit').disabled = true;
+  const body = new URLSearchParams();
+  body.set(GFORM_ENTRIES.name, name);
+  body.set(GFORM_ENTRIES.phone, phone);
+  body.set(GFORM_ENTRIES.product, product);
+  const done = ok => {
+    $('ofSubmit').disabled = false;
+    if (!ok){ err.textContent = t('errSend'); return; }
+    const msg = (lang==='ar' ? 'طلب جديد من الموقع:\nالاسم: ' : 'New website request:\nName: ')
+      + name + '\n' + (lang==='ar'?'الموبايل: ':'Phone: ') + phone + '\n' + (lang==='ar'?'المنتج: ':'Product: ') + product;
+    $('ofWa').href = waLink(msg);
+    $('orderFormView').style.display='none'; $('orderDoneView').style.display='';
+  };
+  fetch(GFORM_URL, { method:'POST', mode:'no-cors', body })
+    .then(()=>done(true))
+    .catch(()=>{
+      try {
+        const f = document.createElement('form');
+        f.method='POST'; f.action=GFORM_URL; f.target='hidden_if'; f.style.display='none';
+        for (const k of Object.values(GFORM_ENTRIES)){
+          const i = document.createElement('input'); i.name=k;
+          i.value = body.get(k); f.appendChild(i);
+        }
+        const ifr = document.createElement('iframe'); ifr.name='hidden_if'; ifr.style.display='none';
+        document.body.appendChild(ifr); document.body.appendChild(f); f.submit();
+        done(true);
+      } catch(e){ done(false); }
+    });
+}
+
+render();
+if (location.hash.indexOf('#p=')===0){ openModal(parseInt(location.hash.slice(3),10)); }
+</script>
+</body>
+</html>

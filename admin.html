@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة الطلبات | HUSSEIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--gold2:#f0d060;--bg:#0d0b07;--card:#1c170a;--line:#4a3d12;--txt:#f2f2f2;--mut:#a8a8a8;--green:#25d366;--red:#ff8a8a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+a{color:var(--gold2)}
+/* login */
+#loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 28px;width:100%;max-width:380px;text-align:center}
+.brand{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--gold);margin-bottom:4px}
+.brand small{display:block;font-size:12px;letter-spacing:1px;color:var(--mut);font-weight:400;margin-bottom:22px}
+.login-card input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0f0c07;color:var(--txt);font-family:inherit;font-size:16px;text-align:center;margin-bottom:12px}
+.login-card input:focus{outline:none;border-color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#14100a;border:none;border-radius:10px;padding:13px 22px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;width:100%}
+.btn:active{opacity:.85}
+.err{color:var(--red);font-size:14px;min-height:20px;margin-top:10px}
+/* dashboard */
+#dashView{display:none}
+header.top{position:sticky;top:0;z-index:5;background:rgba(13,11,7,.96);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header.top .brand{font-size:20px;margin:0}
+header.top .spacer{flex:1}
+.hbtn{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:8px;padding:7px 12px;font-family:inherit;font-size:13px;cursor:pointer}
+.hbtn:active{opacity:.8}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:7px 14px;font-family:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--gold);color:#14100a;font-weight:700;border-color:var(--gold)}
+.chip b{margin-inline-start:4px}
+#search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-family:inherit;font-size:15px;margin-bottom:16px}
+#search:focus{outline:none;border-color:var(--gold)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:11px 10px;text-align:right;font-size:14px;border-bottom:1px solid #2c2c2c;vertical-align:middle}
+th{color:var(--gold);font-size:13px;background:#14100a;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.phonecell{white-space:nowrap;direction:ltr;text-align:left}
+.ico{display:inline-block;text-decoration:none;font-size:17px;margin-inline-end:8px}
+select.st{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:#0f0c07;color:var(--txt);font-family:inherit;font-size:13px}
+select.st.s-new{border-color:var(--gold);color:var(--gold2)}
+select.st.s-contacted{border-color:#3f6fd8;color:#9dbcf5}
+select.st.s-closed{border-color:#2f7d4f;color:#8fd8ab}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.muted{color:var(--mut);font-size:13px}
+#empty{text-align:center;color:var(--mut);padding:40px 10px;display:none}
+.cards{display:none}
+@media(max-width:760px){
+  table.tbl{display:none}
+  .cards{display:block}
+  .ocard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+  .ocard .nm{font-weight:700;font-size:16px;margin-bottom:2px}
+  .ocard .pr{color:var(--gold2);font-size:14px;margin-bottom:6px}
+  .ocard .tm{color:var(--mut);font-size:12px;margin-bottom:8px}
+  .ocard .row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold);color:var(--gold2);padding:9px 18px;border-radius:999px;font-size:14px;display:none;z-index:9}
+</style>
+</head>
+<body>
+
+<div id="loginView">
+  <form class="login-card" id="loginForm" autocomplete="off">
+    <div class="brand">HUSSEIN<small>لوحة تحكم الطلبات</small></div>
+    <input type="password" id="pw" placeholder="كلمة المرور" required>
+    <button class="btn" type="submit" id="loginBtn">دخول</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<div id="dashView">
+  <header class="top">
+    <div class="brand">HUSSEIN</div>
+    <span class="muted">لوحة الطلبات</span>
+    <div class="spacer"></div>
+    <button class="hbtn" id="refreshBtn">تحديث</button>
+    <button class="hbtn" id="logoutBtn">خروج</button>
+  </header>
+  <div class="wrap">
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="">الكل <b id="cAll">0</b></button>
+      <button class="chip" data-f="new">جديد <b id="cNew">0</b></button>
+      <button class="chip" data-f="contacted">تم التواصل <b id="cCon">0</b></button>
+      <button class="chip" data-f="closed">مغلق <b id="cClo">0</b></button>
+    </div>
+    <input id="search" placeholder="بحث بالاسم أو الموبايل أو المنتج...">
+    <table class="tbl">
+      <thead><tr><th>الوقت</th><th>الاسم</th><th>الموبايل</th><th>المنتج</th><th>الحالة</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="cards" id="cards"></div>
+    <div id="empty">لا توجد طلبات مطابقة.</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+var EXEC_URL = 'https://script.google.com/macros/s/AKfycbzBcqojrf2Ftf55kSyNEhOriI0UnDzk7cHy_mJepYSJTb-LSsrjuND49jc4TF8zZkXD/exec';
+var STATUS_AR = {new:'جديد', contacted:'تم التواصل', closed:'مغلق'};
+var orders = [], curFilter = '', curQuery = '';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});}
+function key(){return sessionStorage.getItem('hs_admin_key')||'';}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none';},2200);}
+
+function jsonp(params, cb){
+  var name='hsj'+Date.now()+Math.floor(Math.random()*1e5);
+  var q=Object.keys(params).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k]);}).join('&');
+  var s=document.createElement('script');
+  var done=false;
+  var timer=setTimeout(function(){if(!done){done=true;cleanup();cb({ok:false,error:'timeout'});}},15000);
+  function cleanup(){try{delete window[name];}catch(e){window[name]=undefined;} if(s.parentNode)s.parentNode.removeChild(s);clearTimeout(timer);}
+  window[name]=function(d){if(!done){done=true;cleanup();cb(d);}};
+  s.onerror=function(){if(!done){done=true;cleanup();cb({ok:false,error:'network'});}};
+  s.src=EXEC_URL+'?'+q+'&callback='+name+'&_='+Date.now();
+  document.body.appendChild(s);
+}
+
+function waLink(phone){
+  var d=String(phone||'').replace(/\D/g,'');
+  if(d.indexOf('01')===0)d='2'+d;
+  else if(d.indexOf('0020')===0)d=d.slice(2);
+  return 'https://wa.me/'+d;
+}
+
+function statusSelect(o){
+  var h='<select class="st s-'+esc(o.status)+'" data-row="'+o.row+'">';
+  ['new','contacted','closed'].forEach(function(k){
+    h+='<option value="'+k+'"'+(o.status===k?' selected':'')+'>'+STATUS_AR[k]+'</option>';
+  });
+  return h+'</select>';
+}
+
+function render(){
+  var q=curQuery.trim().toLowerCase();
+  var list=orders.filter(function(o){
+    if(curFilter&&o.status!==curFilter)return false;
+    if(q){var hay=(o.name+' '+o.phone+' '+o.product).toLowerCase();if(hay.indexOf(q)<0)return false;}
+    return true;
+  });
+  document.getElementById('cAll').textContent=orders.length;
+  document.getElementById('cNew').textContent=orders.filter(function(o){return o.status==='new';}).length;
+  document.getElementById('cCon').textContent=orders.filter(function(o){return o.status==='contacted';}).length;
+  document.getElementById('cClo').textContent=orders.filter(function(o){return o.status==='closed';}).length;
+  var th='';
+  list.forEach(function(o){
+    th+='<tr><td class="muted">'+esc(o.time)+'</td><td>'+esc(o.name)+'</td>'+
+      '<td class="phonecell"><a class="ico" href="tel:'+esc(o.phone)+'" title="اتصال">📞</a><a class="ico" href="'+waLink(o.phone)+'" target="_blank" rel="noopener" title="واتساب">💬</a>'+esc(o.phone)+'</td>'+
+      '<td>'+esc(o.product)+'</td><td>'+statusSelect(o)+'</td></tr>';
+  });
+  document.getElementById('tbody').innerHTML=th;
+  var ch='';
+  list.forEach(function(o){
+    ch+='<div class="ocard"><div class="nm">'+esc(o.name)+'</div>'+
+      '<div class="pr">'+esc(o.product)+'</div>'+
+      '<div class="tm">'+esc(o.time)+'</div>'+
+      '<div class="row2"><span class="phonecell"><a class="ico" href="tel:'+esc(o.phone)+'">📞</a><a class="ico" href="'+waLink(o.phone)+'" target="_blank" rel="noopener">💬</a>'+esc(o.phone)+'</span>'+
+      statusSelect(o)+'</div></div>';
+  });
+  document.getElementById('cards').innerHTML=ch;
+  document.getElementById('empty').style.display=list.length?'none':'block';
+  var sels=document.querySelectorAll('select.st');
+  for(var i=0;i<sels.length;i++){sels[i].addEventListener('change',onStatusChange);}
+}
+
+function onStatusChange(ev){
+  var sel=ev.target, row=sel.getAttribute('data-row'), st=sel.value;
+  sel.disabled=true;
+  jsonp({action:'set',key:key(),row:row,status:st},function(r){
+    sel.disabled=false;
+    if(r&&r.ok){
+      for(var i=0;i<orders.length;i++){if(String(orders[i].row)===String(row)){orders[i].status=st;break;}}
+      sel.className='st s-'+st;
+      render();
+      toast('تم حفظ الحالة');
+    }else{
+      toast(r&&r.error==='auth'?'انتهت الجلسة، سجّل دخولك من جديد':'تعذّر الحفظ، حاول مرة أخرى');
+      if(r&&r.error==='auth')logout();
+      else render();
+    }
+  });
+}
+
+function load(first){
+  jsonp({action:'list',key:key()},function(r){
+    if(r&&r.ok){
+      orders=r.rows||[];
+      document.getElementById('loginView').style.display='none';
+      document.getElementById('dashView').style.display='block';
+      render();
+    }else if(first){
+      document.getElementById('loginErr').textContent=r&&r.error==='auth'?'كلمة المرور غير صحيحة':'مشكلة في الاتصال، حاول مرة أخرى';
+      document.getElementById('loginBtn').disabled=false;
+      document.getElementById('loginBtn').textContent='دخول';
+      sessionStorage.removeItem('hs_admin_key');
+    }else{
+      toast('تعذّر تحميل الطلبات');
+    }
+  });
+}
+
+function logout(){
+  sessionStorage.removeItem('hs_admin_key');
+  document.getElementById('dashView').style.display='none';
+  document.getElementById('loginView').style.display='flex';
+  document.getElementById('pw').value='';
+}
+
+document.getElementById('loginForm').addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var v=document.getElementById('pw').value.trim();
+  if(!v)return;
+  sessionStorage.setItem('hs_admin_key',v);
+  document.getElementById('loginErr').textContent='';
+  document.getElementById('loginBtn').disabled=true;
+  document.getElementById('loginBtn').textContent='جارٍ الدخول...';
+  load(true);
+});
+document.getElementById('refreshBtn').addEventListener('click',function(){load(false);});
+document.getElementById('logoutBtn').addEventListener('click',logout);
+document.getElementById('search').addEventListener('input',function(ev){curQuery=ev.target.value;render();});
+var chips=document.querySelectorAll('#chips .chip');
+for(var i=0;i<chips.length;i++){chips[i].addEventListener('click',function(ev){
+  for(var j=0;j<chips.length;j++)chips[j].classList.remove('on');
+  ev.currentTarget.classList.add('on');
+  curFilter=ev.currentTarget.getAttribute('data-f');
+  render();
+});}
+if(key()){load(true);}
+</script>
+</body>
+</html>
