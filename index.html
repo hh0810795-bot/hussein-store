@@ -235,6 +235,33 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
   .reveal{opacity:1;transform:none}
 }
 </style>
+<style>
+/* ===== faq ===== */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+.faq details[open]{border-color:rgba(214,179,74,.4)}
+.faq summary{padding:18px 20px;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:color .25s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:22px;font-weight:400;line-height:1;transition:transform .3s;flex:none}
+.faq details[open] summary{color:var(--gold2)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:var(--mut);font-size:14px;line-height:1.9}
+/* ===== back to top ===== */
+.totop{position:fixed;bottom:22px;inset-inline-start:22px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--gold2);font-size:18px;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s,border-color .25s;cursor:pointer}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{border-color:var(--gold)}
+</style>
+<style>
+/* ===== luxury details ===== */
+.shead h2{position:relative;display:inline-block;padding-bottom:14px}
+.shead h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:54px;height:2px;background:linear-gradient(to left,var(--gold),transparent)}
+.sk{display:inline-flex;align-items:center;gap:10px}
+.sk::before,.sk::after{content:"";width:18px;height:1px;background:rgba(214,179,74,.5)}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 0 0}
+.divider::before,.divider::after{content:"";height:1px;width:120px;background:linear-gradient(to left,rgba(214,179,74,.35),transparent)}
+.divider::after{background:linear-gradient(to right,rgba(214,179,74,.35),transparent)}
+.divider i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.8}
+.chip .cnt{font-size:11px;opacity:.6;font-weight:400;margin-inline-start:2px}
+</style>
 </head>
 <body>
 
@@ -242,7 +269,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
   <div class="container hbar">
     <a href="#" class="logo" data-ar="HUSSEIN" data-en="HUSSEIN">HUSSEIN<span style="color:var(--gold)">.</span></a>
     <nav class="main">
-      <a href="#cars" data-ar="السيارات" data-en="Cars">السيارات</a>
+      <a href="#cars" data-ar="العربيات" data-en="Cars">العربيات</a>
       <a href="#estate" data-ar="العقارات" data-en="Real Estate">العقارات</a>
       <a href="#all" data-ar="كل المنتجات" data-en="All Products">كل المنتجات</a>
       <a href="#" id="navOrder" data-ar="سجّل طلبك" data-en="Order Now">سجّل طلبك</a>
@@ -257,7 +284,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
   </div>
 </header>
 <div class="mmenu" id="mmenu">
-  <a href="#cars" data-ar="السيارات" data-en="Cars">السيارات</a>
+  <a href="#cars" data-ar="العربيات" data-en="Cars">العربيات</a>
   <a href="#estate" data-ar="العقارات" data-en="Real Estate">العقارات</a>
   <a href="#all" data-ar="كل المنتجات" data-en="All Products">كل المنتجات</a>
   <a href="#" id="mNavOrder" data-ar="سجّل طلبك" data-en="Order Now">سجّل طلبك</a>
@@ -268,58 +295,60 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
   <img class="bgimg" src="images/188-1.jpg" alt="HUSSEIN luxury showcase">
   <div class="shade"></div><div class="shade2"></div>
   <div class="container content">
-    <span class="kicker" data-ar="HUSSEIN — سوق فاخر" data-en="HUSSEIN — Luxury Marketplace">HUSSEIN — سوق فاخر</span>
-    <h1 data-html data-ar="فخامة <em>تليق بذوقك</em>، في مكان واحد" data-en="Luxury that <em>matches your taste</em>, in one place">فخامة <em>تليق بذوقك</em>، في مكان واحد</h1>
-    <p data-ar="سيارات وعقارات ومنتجات مميزة، مختارة بعناية وبأسعار واضحة. تصفح، اختر، وسجّل طلبك في دقيقة." data-en="Hand-picked cars, real estate and premium products with clear prices. Browse, choose, and place your order in a minute.">سيارات وعقارات ومنتجات مميزة، مختارة بعناية وبأسعار واضحة. تصفح، اختر، وسجّل طلبك في دقيقة.</p>
+    <span class="kicker" data-ar="HUSSEIN — سوق فاخر في مصر" data-en="HUSSEIN — Luxury Marketplace in Egypt">HUSSEIN — سوق فاخر في مصر</span>
+    <h1 data-html data-ar="فخامة <em>تليق بيك</em>، وكل حاجة في مكان واحد" data-en="Luxury that <em>matches your taste</em>, all in one place">فخامة <em>تليق بيك</em>، وكل حاجة في مكان واحد</h1>
+    <p data-ar="عربيات وعقارات ومنتجات مميزة مختارة بعناية، وأسعارها واضحة ومكتوبة قدامك. اتفرج براحتك، اختار اللي يعجبك، وسجّل طلبك في دقيقة." data-en="Hand-picked cars, real estate and premium products with clear prices. Browse, choose, and place your order in a minute.">عربيات وعقارات ومنتجات مميزة مختارة بعناية، وأسعارها واضحة ومكتوبة قدامك. اتفرج براحتك، اختار اللي يعجبك، وسجّل طلبك في دقيقة.</p>
     <div class="cta">
-      <a href="#cars" class="btn btn-gold" data-ar="استكشف السيارات" data-en="Explore Cars">استكشف السيارات</a>
-      <a href="#estate" class="btn btn-ghost" data-ar="استكشف العقارات" data-en="Explore Real Estate">استكشف العقارات</a>
+      <a href="#cars" class="btn btn-gold" data-ar="اتفرج على العربيات" data-en="Explore Cars">اتفرج على العربيات</a>
+      <a href="#estate" class="btn btn-ghost" data-ar="اتفرج على العقارات" data-en="Explore Real Estate">اتفرج على العقارات</a>
     </div>
   </div>
-  <div class="scrollhint" data-ar="اسحب لأسفل" data-en="Scroll">اسحب لأسفل</div>
+  <div class="scrollhint" data-ar="انزل تحت" data-en="Scroll">انزل تحت</div>
 </section>
 
 <section id="cats">
   <div class="container">
     <div class="shead reveal">
       <span class="sk" data-ar="الأقسام" data-en="CATEGORIES">الأقسام</span>
-      <h2 data-ar="اختر عالمك" data-en="Choose your world">اختر عالمك</h2>
-      <p data-ar="ثلاثة أقسام رئيسية، كلها في مكان واحد." data-en="Three main categories, all in one place.">ثلاثة أقسام رئيسية، كلها في مكان واحد.</p>
+      <h2 data-ar="اختار اللي يناسبك" data-en="Choose your world">اختار اللي يناسبك</h2>
+      <p data-ar="عربيات وعقارات ومنتجات مميزة، كلها تحت إيدك في مكان واحد." data-en="Cars, real estate and premium products, all in one place.">عربيات وعقارات ومنتجات مميزة، كلها تحت إيدك في مكان واحد.</p>
     </div>
     <div class="cats">
       <a href="#all" class="catcard reveal" data-goto="cars">
-        <img src="images/183-1.jpg" alt="سيارات" loading="lazy"><div class="sh"></div>
+        <img src="images/183-1.jpg" alt="عربيات" loading="lazy"><div class="sh"></div>
         <div class="cc">
-          <h3 data-ar="السيارات" data-en="Cars">السيارات</h3>
-          <p data-ar="موديلات حديثة بحالة ممتازة" data-en="Recent models in excellent condition">موديلات حديثة بحالة ممتازة</p>
-          <span class="go"><span data-ar="استكشف" data-en="Explore">استكشف</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
+          <h3 data-ar="العربيات" data-en="Cars">العربيات</h3>
+          <p data-ar="موديلات حديثة وحالات ممتازة" data-en="Recent models in excellent condition">موديلات حديثة وحالات ممتازة</p>
+          <span class="go"><span data-ar="اتفرج" data-en="Explore">اتفرج</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
         </div>
       </a>
       <a href="#all" class="catcard reveal" data-goto="estate">
         <img src="images/161-1.jpg" alt="عقارات" loading="lazy"><div class="sh"></div>
         <div class="cc">
           <h3 data-ar="العقارات" data-en="Real Estate">العقارات</h3>
-          <p data-ar="شقق وأراضٍ في مواقع مميزة" data-en="Apartments and land in prime locations">شقق وأراضٍ في مواقع مميزة</p>
-          <span class="go"><span data-ar="استكشف" data-en="Explore">استكشف</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
+          <p data-ar="شقق وأراضي في أماكن مميزة" data-en="Apartments and land in prime locations">شقق وأراضي في أماكن مميزة</p>
+          <span class="go"><span data-ar="اتفرج" data-en="Explore">اتفرج</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
         </div>
       </a>
       <a href="#all" class="catcard reveal" data-goto="other">
         <img src="images/125-1.jpg" alt="منتجات أخرى" loading="lazy"><div class="sh"></div>
         <div class="cc">
           <h3 data-ar="منتجات أخرى" data-en="More Products">منتجات أخرى</h3>
-          <p data-ar="قطع مميزة خارج التصنيف" data-en="Unique pieces beyond categories">قطع مميزة خارج التصنيف</p>
-          <span class="go"><span data-ar="استكشف" data-en="Explore">استكشف</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
+          <p data-ar="قطع مميزة بره التصنيفات المعتادة" data-en="Unique pieces beyond the usual categories">قطع مميزة بره التصنيفات المعتادة</p>
+          <span class="go"><span data-ar="اتفرج" data-en="Explore">اتفرج</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
         </div>
       </a>
     </div>
   </div>
 </section>
 
-<section id="featured" style="padding-top:0">
+<div class="divider" aria-hidden="true"><i></i></div>
+
+<section id="featured" style="padding-top:40px">
   <div class="container">
     <div class="shead reveal">
       <span class="sk" data-ar="مختارات" data-en="FEATURED">مختارات</span>
-      <h2 data-ar="منتجات مميزة" data-en="Featured products">منتجات مميزة</h2>
+      <h2 data-ar="مختارات مميزة" data-en="Featured products">مختارات مميزة</h2>
     </div>
     <div class="grid" id="featGrid"></div>
   </div>
@@ -330,66 +359,93 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
     <div class="shead reveal">
       <span class="sk" data-ar="المعرض" data-en="SHOWROOM">المعرض</span>
       <h2 data-ar="كل المنتجات" data-en="All products">كل المنتجات</h2>
-      <p data-ar="ابحث وفلتر حسب القسم أو السعر، ورتّب النتائج كما يناسبك." data-en="Search and filter by category or price, and sort the results your way.">ابحث وفلتر حسب القسم أو السعر، ورتّب النتائج كما يناسبك.</p>
+      <p data-ar="دوّر وفلتر بالقسم أو السعر، ورتّب النتايج على مزاجك." data-en="Search and filter by category or price, and sort the results your way.">دوّر وفلتر بالقسم أو السعر، ورتّب النتايج على مزاجك.</p>
     </div>
     <div class="toolbar reveal">
       <div class="srch">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input id="q" data-ar-ph="ابحث بالاسم أو الماركة أو الموديل..." data-en-ph="Search by name, brand or model..." placeholder="ابحث بالاسم أو الماركة أو الموديل...">
+        <input id="q" data-ar-ph="دوّر بالاسم أو الماركة أو الموديل..." data-en-ph="Search by name, brand or model..." placeholder="دوّر بالاسم أو الماركة أو الموديل...">
       </div>
       <div class="chips" id="chips">
         <button class="chip on" data-c="" data-ar="الكل" data-en="All">الكل</button>
-        <button class="chip" data-c="cars" id="chipCars" data-ar="سيارات" data-en="Cars">سيارات</button>
-        <button class="chip" data-c="estate" id="chipEstate" data-ar="عقارات" data-en="Real Estate">عقارات</button>
-        <button class="chip" data-c="other" data-ar="أخرى" data-en="Other">أخرى</button>
+        <button class="chip" data-c="cars" id="chipCars" data-ar="عربيات" data-en="Cars">عربيات <span class="cnt" id="cntCars"></span></button>
+        <button class="chip" data-c="estate" id="chipEstate" data-ar="عقارات" data-en="Real Estate">عقارات <span class="cnt" id="cntEstate"></span></button>
+        <button class="chip" data-c="other" data-ar="أخرى" data-en="Other">أخرى <span class="cnt" id="cntOther"></span></button>
       </div>
       <select class="tsel" id="priceSel">
         <option value="" data-ar="كل الأسعار" data-en="All prices">كل الأسعار</option>
-        <option value="0-1000000" data-ar="أقل من مليون" data-en="Under 1M">أقل من مليون</option>
-        <option value="1000000-3000000" data-ar="1 - 3 مليون" data-en="1M - 3M">1 - 3 مليون</option>
-        <option value="3000000-6000000" data-ar="3 - 6 مليون" data-en="3M - 6M">3 - 6 مليون</option>
-        <option value="6000000-999999999" data-ar="أكثر من 6 مليون" data-en="Over 6M">أكثر من 6 مليون</option>
+        <option value="0-1000000" data-ar="أقل من مليون جنيه" data-en="Under 1M EGP">أقل من مليون جنيه</option>
+        <option value="1000000-3000000" data-ar="من 1 لـ 3 مليون جنيه" data-en="1M - 3M EGP">من 1 لـ 3 مليون جنيه</option>
+        <option value="3000000-6000000" data-ar="من 3 لـ 6 مليون جنيه" data-en="3M - 6M EGP">من 3 لـ 6 مليون جنيه</option>
+        <option value="6000000-999999999" data-ar="أكتر من 6 مليون جنيه" data-en="Over 6M EGP">أكتر من 6 مليون جنيه</option>
       </select>
       <select class="tsel" id="sortSel">
         <option value="" data-ar="الأحدث" data-en="Newest">الأحدث</option>
-        <option value="asc" data-ar="السعر: من الأقل" data-en="Price: low to high">السعر: من الأقل</option>
-        <option value="desc" data-ar="السعر: من الأعلى" data-en="Price: high to low">السعر: من الأعلى</option>
+        <option value="asc" data-ar="السعر: من الأقل للأعلى" data-en="Price: low to high">السعر: من الأقل للأعلى</option>
+        <option value="desc" data-ar="السعر: من الأعلى للأقل" data-en="Price: high to low">السعر: من الأعلى للأقل</option>
       </select>
-      <button class="clearf" id="clearF" data-ar="مسح الفلاتر" data-en="Clear filters">مسح الفلاتر</button>
+      <button class="clearf" id="clearF" data-ar="امسح الفلاتر" data-en="Clear filters">امسح الفلاتر</button>
     </div>
     <div class="rescount" id="resCount"></div>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="empty" data-ar="لا توجد نتائج مطابقة. جرّب تعديل البحث أو الفلاتر." data-en="No matching results. Try adjusting the search or filters.">لا توجد نتائج مطابقة. جرّب تعديل البحث أو الفلاتر.</div>
+    <div class="empty" id="empty" data-ar="مفيش نتايج مطابقة. جرّب تغيّر البحث أو الفلاتر." data-en="No matching results. Try adjusting the search or filters.">مفيش نتايج مطابقة. جرّب تغيّر البحث أو الفلاتر.</div>
   </div>
 </section>
+
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <section class="trust" id="why">
   <div class="container">
     <div class="shead reveal">
       <span class="sk" data-ar="لماذا HUSSEIN" data-en="WHY HUSSEIN">لماذا HUSSEIN</span>
-      <h2 data-ar="تجربة مرتبة من أول نظرة" data-en="An organized experience from the first look">تجربة مرتبة من أول نظرة</h2>
+      <h2 data-ar="ليه تختار HUSSEIN؟" data-en="Why choose HUSSEIN?">ليه تختار HUSSEIN؟</h2>
     </div>
     <div class="tgrid">
       <div class="titem reveal">
         <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
-        <h4 data-ar="سهولة الوصول للعروض" data-en="Easy access to offers">سهولة الوصول للعروض</h4>
-        <p data-ar="كل المنتجات بالصور والأسعار في صفحة واحدة واضحة." data-en="Every product with photos and prices on one clear page.">كل المنتجات بالصور والأسعار في صفحة واحدة واضحة.</p>
+        <h4 data-ar="كل حاجة قدامك" data-en="Everything in front of you">كل حاجة قدامك</h4>
+        <p data-ar="كل منتج بصوره وسعره وتفاصيله في صفحة واحدة واضحة." data-en="Every product with its photos, price and details on one clear page.">كل منتج بصوره وسعره وتفاصيله في صفحة واحدة واضحة.</p>
       </div>
       <div class="titem reveal">
         <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div>
-        <h4 data-ar="تنوع المنتجات" data-en="Product variety">تنوع المنتجات</h4>
-        <p data-ar="سيارات وعقارات ومنتجات مميزة في مكان واحد." data-en="Cars, real estate and premium products in one place.">سيارات وعقارات ومنتجات مميزة في مكان واحد.</p>
+        <h4 data-ar="تنوع على مزاجك" data-en="Variety to your taste">تنوع على مزاجك</h4>
+        <p data-ar="عربيات وعقارات ومنتجات مميزة في مكان واحد." data-en="Cars, real estate and premium products in one place.">عربيات وعقارات ومنتجات مميزة في مكان واحد.</p>
       </div>
       <div class="titem reveal">
         <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 11-4.4-7.7"/><path d="M21 3v6h-6"/></svg></div>
-        <h4 data-ar="سرعة التواصل" data-en="Fast communication">سرعة التواصل</h4>
-        <p data-ar="واتساب واتصال مباشر، ورد في أقرب وقت." data-en="Direct WhatsApp and calls, answered as soon as possible.">واتساب واتصال مباشر، ورد في أقرب وقت.</p>
+        <h4 data-ar="رد سريع" data-en="Fast communication">رد سريع</h4>
+        <p data-ar="واتساب ومكالمات مباشرة، وبنرد عليك في أقرب وقت." data-en="Direct WhatsApp and calls, answered as soon as possible.">واتساب ومكالمات مباشرة، وبنرد عليك في أقرب وقت.</p>
       </div>
       <div class="titem reveal">
         <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <h4 data-ar="طلب منظم" data-en="Organized ordering">طلب منظم</h4>
-        <p data-ar="سجّل طلبك ببياناتك وسيتم التواصل معك لاستكماله." data-en="Place your order with your details and we will contact you to complete it.">سجّل طلبك ببياناتك وسيتم التواصل معك لاستكماله.</p>
+        <h4 data-ar="طلبك متسجل صح" data-en="Your order, properly logged">طلبك متسجل صح</h4>
+        <p data-ar="سجّل طلبك ببياناتك، وهنتواصل معاك نكمّل التفاصيل." data-en="Place your order with your details and we will contact you to complete it.">سجّل طلبك ببياناتك، وهنتواصل معاك نكمّل التفاصيل.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><i></i></div>
+
+<section id="faq" style="padding-top:40px">
+  <div class="container">
+    <div class="shead reveal">
+      <span class="sk" data-ar="أسئلة سريعة" data-en="FAQ">أسئلة سريعة</span>
+      <h2 data-ar="عندك سؤال؟" data-en="Got a question?">عندك سؤال؟</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary data-ar="إزاي أطلب منتج؟" data-en="How do I order a product?">إزاي أطلب منتج؟</summary>
+        <p data-ar="اختار المنتج اللي عاجبك ودوس «سجّل طلبك»، اكتب اسمك الثلاثي ورقم موبايلك، وهنتواصل معاك لاستكمال الطلب." data-en="Pick the product you like, tap &quot;Place order&quot;, enter your full name and mobile number, and we will contact you to complete the order.">اختار المنتج اللي عاجبك ودوس «سجّل طلبك»، اكتب اسمك الثلاثي ورقم موبايلك، وهنتواصل معاك لاستكمال الطلب.</p>
+      </details>
+      <details>
+        <summary data-ar="أقدر أكلمكم إزاي؟" data-en="How can I reach you?">أقدر أكلمكم إزاي؟</summary>
+        <p data-ar="اتصال أو واتساب على الرقم 01101751494 وهنرد عليك." data-en="Call or WhatsApp us on 01101751494 and we will answer.">اتصال أو واتساب على الرقم 01101751494 وهنرد عليك.</p>
+      </details>
+      <details>
+        <summary data-ar="فين أشوف صور وتفاصيل المنتج؟" data-en="Where can I see product photos and details?">فين أشوف صور وتفاصيل المنتج؟</summary>
+        <p data-ar="دوس على أي منتج وهتفتحلك صفحة فيها كل الصور والتفاصيل والسعر، وتقدر تطلب أو تستفسر من نفس الصفحة." data-en="Tap any product to open its full gallery, details and price, and you can order or ask from the same page.">دوس على أي منتج وهتفتحلك صفحة فيها كل الصور والتفاصيل والسعر، وتقدر تطلب أو تستفسر من نفس الصفحة.</p>
+      </details>
     </div>
   </div>
 </section>
@@ -399,12 +455,12 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
     <div class="fgrid">
       <div class="fbrand">
         <div class="logo" style="margin-bottom:14px">HUSSEIN<span style="color:var(--gold)">.</span></div>
-        <p data-ar="منصة فاخرة لعرض السيارات والعقارات والمنتجات المميزة — تصفح بهدوء، واختر بثقة، وسجّل طلبك في دقيقة." data-en="A luxury marketplace for cars, real estate and premium products. Browse calmly, choose confidently, and order in a minute.">منصة فاخرة لعرض السيارات والعقارات والمنتجات المميزة — تصفح بهدوء، واختر بثقة، وسجّل طلبك في دقيقة.</p>
+        <p data-ar="سوق مصري فاخر للعربيات والعقارات والمنتجات المميزة. اتفرج براحتك، اختار بثقة، وسجّل طلبك في دقيقة." data-en="An Egyptian luxury marketplace for cars, real estate and premium products. Browse calmly, choose confidently, and order in a minute.">سوق مصري فاخر للعربيات والعقارات والمنتجات المميزة. اتفرج براحتك، اختار بثقة، وسجّل طلبك في دقيقة.</p>
       </div>
       <div>
         <h5 data-ar="الصفحات" data-en="Pages">الصفحات</h5>
         <ul>
-          <li><a href="#cars" data-ar="السيارات" data-en="Cars">السيارات</a></li>
+          <li><a href="#cars" data-ar="العربيات" data-en="Cars">العربيات</a></li>
           <li><a href="#estate" data-ar="العقارات" data-en="Real Estate">العقارات</a></li>
           <li><a href="#all" data-ar="كل المنتجات" data-en="All products">كل المنتجات</a></li>
         </ul>
@@ -419,10 +475,12 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
     </div>
     <div class="fcopy">
       <span>© 2026 HUSSEIN. <span data-ar="كل الحقوق محفوظة." data-en="All rights reserved.">كل الحقوق محفوظة.</span></span>
-      <span data-ar="صُنع بعناية" data-en="Crafted with care">صُنع بعناية</span>
+      <span data-ar="اتعمل بحب في مصر" data-en="Made with love in Egypt">اتعمل بحب في مصر</span>
     </div>
   </div>
 </footer>
+
+<button class="totop" id="toTop" aria-label="back to top">↑</button>
 
 <a class="fwa" href="https://wa.me/201101751494?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9" target="_blank" rel="noopener">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.6 3 1.8.4.2.6.2.8-.1l1-1.2c.2-.3.5-.2.8-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg>
@@ -447,6 +505,8 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
       <div class="pacts">
         <button class="btn btn-gold" id="pOrderBtn" data-ar="سجّل طلبك" data-en="Place order">سجّل طلبك</button>
         <a class="btn btn-ghost" id="pWa" target="_blank" rel="noopener" data-ar="استفسر واتساب" data-en="Ask on WhatsApp">استفسر واتساب</a>
+        <a class="btn btn-ghost" href="tel:01101751494" data-ar="اتصل بينا" data-en="Call us">اتصل بينا</a>
+        <button class="btn btn-ghost" id="pShare" data-ar="شارك المنتج" data-en="Share product">شارك المنتج</button>
       </div>
     </div>
   </div>
@@ -469,9 +529,9 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30p
       <span data-ar="أوافق على استخدام بياناتي للتواصل معي بخصوص الطلب، وقد تُشارك مع الجهة المسؤولة عن البيع." data-en="I agree that my details may be used to contact me about this order and may be shared with the party responsible for the sale.">أوافق على استخدام بياناتي للتواصل معي بخصوص الطلب، وقد تُشارك مع الجهة المسؤولة عن البيع.</span>
     </label>
     <div class="err" id="oErr"></div>
-    <div class="ok" id="oOk" data-ar="✓ تم تسجيل طلبك بنجاح! سيتم التواصل معك في أقرب وقت." data-en="✓ Your order was placed successfully! We will contact you soon.">✓ تم تسجيل طلبك بنجاح! سيتم التواصل معك في أقرب وقت.</div>
-    <button class="sendbtn" id="oSend" data-ar="تأكيد الطلب" data-en="Confirm order">تأكيد الطلب</button>
-    <div class="note" data-ar="أو تواصل مباشرة عبر واتساب:" data-en="Or contact us directly on WhatsApp:">أو تواصل مباشرة عبر واتساب:</div>
+    <div class="ok" id="oOk" data-ar="✓ تمام! طلبك اتسجل بنجاح، وهنتواصل معاك في أقرب وقت." data-en="✓ Your order was placed successfully! We will contact you soon.">✓ تمام! طلبك اتسجل بنجاح، وهنتواصل معاك في أقرب وقت.</div>
+    <button class="sendbtn" id="oSend" data-ar="أكّد الطلب" data-en="Confirm order">أكّد الطلب</button>
+    <div class="note" data-ar="أو كلمنا على طول واتساب:" data-en="Or contact us directly on WhatsApp:">أو كلمنا على طول واتساب:</div>
     <a class="wafall" id="oWa" href="https://wa.me/201101751494" target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2z"/></svg>
       01101751494
@@ -491,7 +551,7 @@ var grid=document.getElementById('grid'), featGrid=document.getElementById('feat
     qInput=document.getElementById('q'), priceSel=document.getElementById('priceSel'),
     sortSel=document.getElementById('sortSel'), chips=document.querySelectorAll('#chips .chip');
 function priceNum(p){return parseInt(String(p).replace(/[^\d]/g,''),10)||0;}
-function fmt(p){return priceNum(p).toLocaleString('en-US')+' <small>EGP</small>';}
+function fmt(p){return priceNum(p).toLocaleString('en-US')+' <small>'+(lang==='ar'?'جنيه':'EGP')+'</small>';}
 function t(ar,en){return lang==='ar'?ar:en;}
 function catName(c){return c==='cars'?t('سيارات','Cars'):c==='estate'?t('عقارات','Real Estate'):t('أخرى','Other');}
 var FEATURED = (function(){
@@ -533,7 +593,7 @@ function render(){
   var list=filtered();
   grid.innerHTML=list.map(function(p){return cardHTML(p,false);}).join('');
   emptyEl.classList.toggle('show',!list.length);
-  resCount.textContent=t('عرض '+list.length+' من أصل '+PRODUCTS.length+' منتج','Showing '+list.length+' of '+PRODUCTS.length+' products');
+  resCount.textContent=t('بنعرضلك '+list.length+' من '+PRODUCTS.length+' منتج','Showing '+list.length+' of '+PRODUCTS.length+' products');
   featGrid.innerHTML=FEATURED.map(function(p){return cardHTML(p,true);}).join('');
   bindCards(); observeReveals();
 }
@@ -564,7 +624,7 @@ function openProduct(p){
   document.getElementById('pTitle').textContent=p.title;
   document.getElementById('pPrice').innerHTML=fmt(p.price);
   document.getElementById('pDesc').textContent=p.desc;
-  document.getElementById('pWa').href='https://wa.me/201101751494?text='+encodeURIComponent(t('أستفسر عن: ','I am asking about: ')+p.title+' - '+priceNum(p.price).toLocaleString('en-US')+' EGP');
+  document.getElementById('pWa').href='https://wa.me/201101751494?text='+encodeURIComponent(t('عايز أسأل عن: ','I am asking about: ')+p.title+' - '+priceNum(p.price).toLocaleString('en-US')+' EGP');
   setMain(0);
   pThumbs.innerHTML=p.imgs.map(function(s,i){return '<img src="'+s+'" data-i="'+i+'"'+(i===0?' class="on"':'')+' alt="">';}).join('');
   pThumbs.querySelectorAll('img').forEach(function(im){im.onclick=function(){setMain(+im.getAttribute('data-i'));};});
@@ -591,7 +651,7 @@ function openOrder(p){
   oCur=p||null; oErr.textContent=''; oOk.classList.remove('show'); oSend.style.display='';
   fName.value=''; fPhone.value=''; fConsent.checked=false;
   oProd.innerHTML=p?('<img src="'+p.imgs[0]+'" alt=""><div><b>'+p.title+'</b><div class="pprice" style="font-size:17px">'+fmt(p.price)+'</div></div>'):'';
-  oWa.href='https://wa.me/201101751494?text='+encodeURIComponent(t('أريد تسجيل طلب','I want to place an order')+(p?': '+p.title:''));
+  oWa.href='https://wa.me/201101751494?text='+encodeURIComponent(t('عايز أسجل طلب','I want to place an order')+(p?': '+p.title:''));
   omodal.classList.add('open'); document.body.style.overflow='hidden';
 }
 function closeOrder(){omodal.classList.remove('open');document.body.style.overflow='';}
@@ -602,9 +662,9 @@ document.getElementById('mNavOrder').onclick=function(e){e.preventDefault();clos
 var FORM='https://docs.google.com/forms/d/e/1FAIpQLSe9Wk2De2jlM9f6gjXUB4mQW3G_dqHdV9C2Xj11-ji3EY_WuQ/formResponse';
 oSend.onclick=function(){
   var name=fName.value.trim().replace(/\s+/g,' '), phone=fPhone.value.trim();
-  if(name.split(' ').length<3){oErr.textContent=t('من فضلك اكتب الاسم ثلاثيًا.','Please enter your full name (three parts).');return;}
-  if(!/^01[0-9]{9}$/.test(phone)){oErr.textContent=t('من فضلك اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01).','Please enter a valid Egyptian mobile number (11 digits starting with 01).');return;}
-  if(!fConsent.checked){oErr.textContent=t('من فضلك وافق على استخدام بياناتك للتواصل بخصوص الطلب.','Please agree to the use of your details for order contact.');return;}
+  if(name.split(' ').length<3){oErr.textContent=t('اكتب اسمك ثلاثي لو سمحت.','Please enter your full name (three parts).');return;}
+  if(!/^01[0-9]{9}$/.test(phone)){oErr.textContent=t('اكتب رقم موبايل مصري صحيح (11 رقم ويبدأ بـ 01).','Please enter a valid Egyptian mobile number (11 digits starting with 01).');return;}
+  if(!fConsent.checked){oErr.textContent=t('لازم توافق على استخدام بياناتك للتواصل بخصوص الطلب.','Please agree to the use of your details for order contact.');return;}
   oErr.textContent=''; oSend.disabled=true;
   var fd=new FormData();
   fd.append('entry.1562205059',name);
@@ -615,7 +675,7 @@ oSend.onclick=function(){
     setTimeout(function(){closeOrder();},2600);
   }).catch(function(){
     oSend.disabled=false;
-    oErr.textContent=t('حدث خطأ أثناء الإرسال. حاول مرة أخرى أو تواصل واتساب.','Something went wrong. Try again or contact us on WhatsApp.');
+    oErr.textContent=t('حصلت مشكلة أثناء الإرسال. جرّب تاني أو كلمنا واتساب.','Something went wrong. Try again or contact us on WhatsApp.');
   });
 };
 /* ===== filters ===== */
@@ -657,6 +717,30 @@ mmenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close
 /* ===== reveals ===== */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
 function observeReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el);});}
+/* share + keys + totop */
+document.getElementById('pShare').onclick=function(){
+  if(!curProd)return;
+  var url=location.origin+location.pathname+'#p='+curProd.id;
+  var b=this, o=t('شارك المنتج','Share product');
+  var done=function(){b.textContent=t('اللينك اتنسخ ✓','Link copied ✓');setTimeout(function(){b.textContent=o;},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
+  else{var i=document.createElement('input');i.value=url;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}i.remove();done();}
+};
+addEventListener('keydown',function(e){
+  if(pdet.classList.contains('open')){
+    if(e.key==='Escape')closeProduct();
+    else if(e.key==='ArrowLeft')setMain((curProd._i||0)+1);
+    else if(e.key==='ArrowRight')setMain((curProd._i||0)-1);
+  }else if(omodal.classList.contains('open')&&e.key==='Escape')closeOrder();
+});
+var toTop=document.getElementById('toTop');
+addEventListener('scroll',function(){toTop.classList.toggle('show',scrollY>600);},{passive:true});
+toTop.onclick=function(){scrollTo({top:0,behavior:'smooth'});};
+var _cc={cars:0,estate:0,other:0};
+PRODUCTS.forEach(function(p){_cc[p.cat]=(_cc[p.cat]||0)+1;});
+var _ce=document.getElementById('cntCars');if(_ce)_ce.textContent=_cc.cars;
+var _cs=document.getElementById('cntEstate');if(_cs)_cs.textContent=_cc.estate;
+var _co=document.getElementById('cntOther');if(_co)_co.textContent=_cc.other;
 /* ===== boot ===== */
 applyLang();
 var m=location.hash.match(/#p=(\d+)/);
