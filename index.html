@@ -3,368 +3,749 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HUSSEIN | حسين - عربيات وعقارات</title>
-<meta name="description" content="معرض حسين: عربيات وعقارات مميزة بصورها وأسعارها. كلمنا واتساب أو اتصال.">
+<meta name="description" content="HUSSEIN — منصة فاخرة لعرض السيارات والعقارات والمنتجات المميزة. Luxury marketplace for cars, real estate and premium products.">
+<meta property="og:title" content="HUSSEIN | عربيات وعقارات مميزة">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#090909">
+<title>HUSSEIN | عربيات وعقارات مميزة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --gold:#d4af37; --gold-2:#f0d060; --black:#0a0a0a; --panel:#151515; --panel-2:#1e1e1e;
-  --text:#f2f2f2; --muted:#a8a8a8; --green:#25d366;
+  --bg:#090909;--bg2:#111111;--card:#171717;--gold:#D6B34A;--gold2:#E8CE7A;
+  --txt:#F7F7F7;--mut:#A1A1A1;--line:#292929;--green:#25D366;
+  --r:16px;--ease:cubic-bezier(.22,.61,.36,1);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Cairo',system-ui,sans-serif;background:var(--black);color:var(--text);line-height:1.7}
+body{font-family:'Cairo','Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.7}
+html[lang="en"] body{font-family:'Inter','Cairo',system-ui,sans-serif}
 img{display:block;max-width:100%}
-a{text-decoration:none;color:inherit}
-
-header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.95);backdrop-filter:blur(8px);border-bottom:1px solid #2a2a2a}
-.bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:10px}
-.brand .name{font-size:26px;font-weight:900;letter-spacing:3px;color:var(--gold)}
-.brand .tag{font-size:11px;color:var(--muted);letter-spacing:1px}
-.actions{display:flex;gap:8px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:.15s}
-.btn-call{background:transparent;color:var(--gold);border-color:var(--gold)}
-.btn-call:hover{background:var(--gold);color:#000}
-.btn-wa{background:var(--green);color:#04240f}
-.btn-wa:hover{filter:brightness(1.1)}
-.btn-lang{background:var(--panel-2);color:var(--text);border-color:#333;font-size:13px;padding:8px 12px}
-
-.hero{max-width:1200px;margin:auto;padding:38px 16px 10px;text-align:center}
-.hero h1{font-size:clamp(26px,4.5vw,44px);font-weight:900}
-.hero h1 span{color:var(--gold)}
-.hero p{color:var(--muted);margin-top:6px;font-size:15px}
-.hero .count{display:inline-block;margin-top:14px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 18px;font-size:13px;font-weight:700}
-
-.filters{max-width:1200px;margin:22px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.chip{background:var(--panel);border:1px solid #2c2c2c;color:var(--text);border-radius:999px;padding:8px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
-.chip.active{background:var(--gold);color:#000;border-color:var(--gold)}
-.search{flex:1;min-width:180px}
-.search input{width:100%;background:var(--panel);border:1px solid #2c2c2c;border-radius:999px;padding:9px 18px;color:var(--text);font-family:inherit;font-size:14px;outline:none}
-.search input:focus{border-color:var(--gold)}
-
-.grid{max-width:1200px;margin:22px auto 60px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid #242424;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-4px);border-color:var(--gold)}
-.card .ph{aspect-ratio:4/3;overflow:hidden;background:#000}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:.3s}
-.card:hover .ph img{transform:scale(1.04)}
-.card .info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card .cat{align-self:flex-start;font-size:11px;font-weight:700;color:var(--gold);border:1px solid #4a3d12;background:#1c170a;border-radius:999px;padding:2px 10px}
-.card h3{font-size:16px;font-weight:700;line-height:1.5;min-height:2.9em}
-.card .price{color:var(--gold);font-weight:900;font-size:19px}
-.card .more{margin-top:auto;font-size:13px;color:var(--muted)}
-.card .more b{color:var(--text)}
-
-.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:14px}
-.modal.open{display:flex}
-.box{background:var(--panel);border:1px solid #2c2c2c;border-radius:18px;max-width:760px;width:100%;max-height:92vh;overflow-y:auto;position:relative}
-.box .close{position:absolute;top:10px;inset-inline-end:12px;z-index:2;background:rgba(0,0,0,.6);border:1px solid #444;color:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
-.gal-main{aspect-ratio:16/10;background:#000}
-.gal-main img{width:100%;height:100%;object-fit:contain}
-.thumbs{display:flex;gap:8px;padding:10px 14px;overflow-x:auto}
-.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;flex:none;opacity:.7}
-.thumbs img.sel{border-color:var(--gold);opacity:1}
-.detail{padding:6px 20px 22px}
-.detail h2{font-size:21px;font-weight:900;margin-bottom:4px}
-.detail .price{color:var(--gold);font-weight:900;font-size:23px;margin:6px 0 10px}
-.detail .desc{color:#d8d8d8;font-size:14.5px;white-space:pre-wrap;background:var(--panel-2);border-radius:12px;padding:14px 16px}
-.detail .code{color:var(--muted);font-size:12px;margin-top:8px}
-.detail .cta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.detail .cta .btn{flex:1;justify-content:center;font-size:15px;padding:12px}
-
-footer{border-top:1px solid #222;background:#0d0d0d;text-align:center;padding:26px 16px 90px;color:var(--muted);font-size:14px}
-footer .name{color:var(--gold);font-weight:900;letter-spacing:3px;font-size:18px}
-footer .phone{color:var(--text);font-weight:700;direction:ltr;display:inline-block}
-
-.float-wa{position:fixed;bottom:18px;inset-inline-start:18px;z-index:60;background:var(--green);color:#04240f;border-radius:999px;padding:13px 20px;font-weight:900;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.5);display:flex;gap:8px;align-items:center}
-
-.empty{text-align:center;color:var(--muted);padding:50px 0;grid-column:1/-1}
-
-/* ===== order form ===== */
-.btn-order{background:var(--gold);color:#000}
-.btn-order:hover{filter:brightness(1.1)}
-#orderModal .box{max-width:480px}
-.of{padding:18px 22px 24px}
-.of h2{font-size:20px;font-weight:900;margin-bottom:4px}
-.of .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
-.of label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:var(--gold-2)}
-.of input[type=text],.of input[type=tel]{width:100%;background:var(--panel-2);border:1px solid #333;border-radius:10px;padding:11px 14px;color:var(--text);font-family:inherit;font-size:15px;outline:none}
-.of input:focus{border-color:var(--gold)}
-.of .consent{display:flex;gap:9px;align-items:flex-start;background:#1c170a;border:1px solid #4a3d12;border-radius:10px;padding:10px 12px;margin-top:14px;font-size:12.5px;color:#d8d8d8}
-.of .consent input{margin-top:3px;accent-color:var(--gold);width:16px;height:16px;flex:none}
-.of .err{color:#ff8a8a;font-size:13px;margin-top:8px;min-height:18px}
-.of .submit{width:100%;margin-top:12px;justify-content:center;font-size:16px;padding:13px}
-.of .done{text-align:center;padding:30px 10px 10px}
-.of .done .big{font-size:44px}
-.of .done h3{font-size:19px;margin:8px 0 4px}
-.of .done p{color:var(--muted);font-size:14px}
-.of .done .btn{margin-top:16px;width:100%;justify-content:center}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--gold);color:#090909}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+/* ===== header ===== */
+header{position:fixed;inset-inline:0;top:0;z-index:50;transition:background .35s,border-color .35s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(9,9,9,.86);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.hbar{display:flex;align-items:center;gap:26px;height:74px}
+.logo{font-size:23px;font-weight:900;letter-spacing:5px;color:var(--txt)}
+.logo span{color:var(--gold)}
+nav.main{display:flex;gap:24px;margin-inline-start:14px}
+nav.main a{font-size:14.5px;color:var(--mut);position:relative;padding:6px 0;transition:color .25s}
+nav.main a:hover{color:var(--txt)}
+nav.main a::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:0;height:2px;background:var(--gold);transition:width .3s var(--ease)}
+nav.main a:hover::after{width:100%}
+.hacts{margin-inline-start:auto;display:flex;align-items:center;gap:10px}
+.hbtn{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--txt);transition:border-color .25s,background .25s,transform .15s}
+.hbtn:hover{border-color:var(--gold)}
+.hbtn:active{transform:scale(.96)}
+.hbtn.gold{background:var(--gold);border-color:var(--gold);color:#14100a;font-weight:700}
+.hbtn.gold:hover{background:var(--gold2)}
+.hbtn.wa{border-color:rgba(37,211,102,.45);color:#7fe3a8}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger i{display:block;width:18px;height:2px;background:var(--txt);transition:.3s}
+.burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mmenu{display:none;position:fixed;inset:74px 0 auto 0;background:rgba(9,9,9,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:18px 24px 26px;z-index:49;flex-direction:column;gap:4px}
+.mmenu.open{display:flex}
+.mmenu a{padding:13px 4px;border-bottom:1px solid var(--line);color:var(--txt);font-size:16px}
+.mmenu a:last-child{border-bottom:none}
+.mmenu .acts{display:flex;gap:10px;margin-top:14px}
+</style>
+<style>
+/* ===== hero ===== */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;background:var(--bg)}
+.hero .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;transform:scale(1.06);animation:heroIn 2.4s var(--ease) forwards}
+@keyframes heroIn{to{transform:scale(1)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(9,9,9,.55) 45%,rgba(9,9,9,.35));z-index:1}
+html[dir="rtl"] .hero .shade2{position:absolute;inset:0;background:linear-gradient(to left,rgba(9,9,9,.9),transparent 60%);z-index:1}
+html[dir="ltr"] .hero .shade2{position:absolute;inset:0;background:linear-gradient(to right,rgba(9,9,9,.9),transparent 60%);z-index:1}
+.hero .content{position:relative;z-index:2;padding-top:80px;max-width:640px}
+.hero .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold2);font-size:13.5px;letter-spacing:1px;border:1px solid rgba(214,179,74,.35);border-radius:999px;padding:7px 16px;margin-bottom:22px;animation:fadeUp .9s .2s var(--ease) both}
+.hero .kicker::before{content:"";width:22px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:900;line-height:1.35;margin-bottom:18px;animation:fadeUp .9s .35s var(--ease) both}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:#cfcfcf;font-size:17px;max-width:480px;margin-bottom:32px;animation:fadeUp .9s .5s var(--ease) both}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .9s .65s var(--ease) both}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:999px;font-size:15.5px;font-weight:700;transition:transform .18s var(--ease),background .25s,border-color .25s;will-change:transform}
+.btn:active{transform:scale(.96)}
+.btn-gold{background:var(--gold);color:#14100a}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{border:1px solid #4a4a4a;color:var(--txt)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-2px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .scrollhint{position:absolute;bottom:26px;inset-inline-start:50%;transform:translateX(-50%);z-index:2;color:var(--mut);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.hero .scrollhint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:hint 1.8s infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* ===== sections ===== */
+section{padding:96px 0}
+.shead{margin-bottom:48px;max-width:560px}
+.shead .sk{color:var(--gold);font-size:13px;letter-spacing:2px;font-weight:700;display:block;margin-bottom:10px}
+.shead h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;line-height:1.4}
+.shead p{color:var(--mut);margin-top:10px;font-size:15.5px}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.catcard{position:relative;height:340px;border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;align-items:flex-end;padding:26px;transition:transform .35s var(--ease),border-color .35s}
+.catcard:hover{transform:translateY(-6px);border-color:rgba(214,179,74,.5)}
+.catcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.catcard:hover img{transform:scale(1.07)}
+.catcard .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(9,9,9,.94) 8%,rgba(9,9,9,.25) 55%,rgba(9,9,9,.15))}
+.catcard .cc{position:relative;z-index:2}
+.catcard h3{font-size:22px;font-weight:800;margin-bottom:4px}
+.catcard p{color:var(--mut);font-size:13.5px;margin-bottom:14px}
+.catcard .go{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-size:14px;font-weight:700}
+.catcard .go svg{transition:transform .3s}
+.catcard:hover .go svg{transform:translateX(-5px)}
+html[dir="ltr"] .catcard:hover .go svg{transform:translateX(5px)}
+</style>
+<style>
+/* ===== toolbar ===== */
+.toolbar{position:sticky;top:74px;z-index:30;background:rgba(9,9,9,.9);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:38px}
+.srch{flex:1;min-width:210px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 15px;transition:border-color .25s}
+.srch:focus-within{border-color:var(--gold)}
+.srch svg{flex:none;opacity:.55}
+.srch input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-family:inherit;font-size:15px}
+.srch input::placeholder{color:var(--mut)}
+.tsel{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-family:inherit;font-size:14px;padding:11px 13px;outline:none;cursor:pointer}
+.tsel:focus{border-color:var(--gold)}
+.tsel option{background:var(--card)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:9px 18px;font-size:14px;transition:all .25s}
+.chip:hover{color:var(--txt);border-color:#4a4a4a}
+.chip.on{background:var(--gold);color:#14100a;font-weight:700;border-color:var(--gold)}
+.clearf{color:var(--mut);font-size:13px;text-decoration:underline;text-underline-offset:4px;padding:6px}
+.clearf:hover{color:var(--gold2)}
+.rescount{color:var(--mut);font-size:13.5px;margin-bottom:18px}
+.rescount b{color:var(--gold2)}
+/* ===== product grid ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s var(--ease),border-color .35s,box-shadow .35s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(214,179,74,.45);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.pimg{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0d0d0d}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.pcard:hover .pimg img{transform:scale(1.06)}
+.badge{position:absolute;top:12px;inset-inline-start:12px;background:rgba(9,9,9,.75);backdrop-filter:blur(6px);border:1px solid rgba(214,179,74,.5);color:var(--gold2);font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:999px}
+.feat{position:absolute;top:12px;inset-inline-end:12px;background:var(--gold);color:#14100a;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px}
+.pbody{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pname{font-size:16.5px;font-weight:700;line-height:1.5;min-height:2.9em}
+.pprice{color:var(--gold);font-size:19px;font-weight:900}
+.pprice small{font-size:12.5px;font-weight:600;color:var(--gold2)}
+.pbtn{margin-top:auto;padding-top:12px}
+.pbtn button{width:100%;padding:11px;border-radius:11px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--txt);transition:all .25s;display:flex;align-items:center;justify-content:center;gap:8px}
+.pbtn button:hover{border-color:var(--gold);color:var(--gold2);background:rgba(214,179,74,.06)}
+.empty{text-align:center;color:var(--mut);padding:70px 10px;display:none}
+/* ===== trust ===== */
+.trust{background:var(--bg2);border-block:1px solid var(--line)}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.titem{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;transition:transform .3s var(--ease),border-color .3s}
+.titem:hover{transform:translateY(-4px);border-color:rgba(214,179,74,.4)}
+.titem .ic{width:46px;height:46px;border-radius:13px;background:rgba(214,179,74,.1);border:1px solid rgba(214,179,74,.3);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--gold)}
+.titem h4{font-size:16px;font-weight:800;margin-bottom:6px}
+.titem p{color:var(--mut);font-size:13.5px}
+</style>
+<style>
+/* ===== footer ===== */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:64px 0 30px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;margin-bottom:44px}
+.fgrid h5{font-size:14px;font-weight:800;color:var(--gold2);margin-bottom:16px;letter-spacing:.5px}
+.fgrid p,.fgrid a{color:var(--mut);font-size:14px}
+.fgrid ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fgrid ul a:hover{color:var(--gold2)}
+.fbrand .logo{font-size:26px}
+.fcopy{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+/* ===== modals ===== */
+.pdet,.omodal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,4,4,.78);backdrop-filter:blur(8px)}
+.pdet.open,.omodal.open{display:flex;animation:fIn .3s var(--ease)}
+@keyframes fIn{from{opacity:0}}
+.pdet .box,.omodal .box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;width:100%;max-height:92vh;overflow-y:auto;position:relative;animation:mUp .35s var(--ease)}
+@keyframes mUp{from{transform:translateY(16px);opacity:.5}}
+.pdet .box{max-width:920px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.pgal,.pinfo{min-width:0}
+.omodal .box{max-width:480px;padding:58px 26px 26px}
+.x{position:absolute;top:14px;inset-inline-end:14px;z-index:5;width:38px;height:38px;border-radius:50%;background:rgba(9,9,9,.7);border:1px solid var(--line);color:var(--txt);font-size:19px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .25s}
+.x:hover{border-color:var(--gold)}
+.pgal{background:#0d0d0d}
+.pmain{position:relative}
+.pmain img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pcount{position:absolute;bottom:12px;inset-inline-end:12px;background:rgba(9,9,9,.7);border:1px solid var(--line);border-radius:999px;font-size:12px;padding:4px 12px;color:var(--mut);z-index:2}
+.pthumbs{display:flex;gap:8px;padding:12px 16px;overflow-x:auto}
+.pthumbs img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer;opacity:.55;transition:all .25s;flex:none}
+.pthumbs img.on,.pthumbs img:hover{opacity:1;border-color:var(--gold)}
+.pinfo{padding:26px 24px}
+.pinfo .pcat{color:var(--mut);font-size:13px;margin-bottom:8px}
+.pinfo h3{font-size:23px;font-weight:900;margin-bottom:8px}
+.pinfo .pprice{color:var(--gold);font-size:25px;font-weight:900;margin-bottom:14px}
+.pinfo .pprice small{font-size:13px;color:var(--gold2);font-weight:400}
+.pinfo .desc{color:#d6d6d6;font-size:14.5px;line-height:1.95;white-space:pre-line;margin-bottom:22px;max-height:260px;overflow-y:auto}
+.fld{margin-bottom:15px}
+.fld label{display:block;font-size:13px;font-weight:700;color:var(--gold2);margin-bottom:7px}
+.fld input{width:100%;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--txt);font-family:inherit;font-size:15px;outline:none;transition:border-color .25s}
+.fld input:focus{border-color:var(--gold)}
+.consent{display:flex;gap:10px;align-items:flex-start;background:rgba(214,179,74,.05);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:12.5px;color:var(--mut);margin-bottom:16px;line-height:1.7;cursor:pointer}
+.consent input{margin-top:4px;accent-color:var(--gold)}
+.oprod{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:18px}
+.oprod img{width:74px;height:56px;object-fit:cover;border-radius:8px}
+.oprod b{font-size:14.5px;display:block;margin-bottom:3px}
+.err{color:#ff9a9a;font-size:13px;min-height:18px;margin-bottom:10px;text-align:center}
+.ok{display:none;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.4);color:#5ee79a;border-radius:11px;padding:12px;font-size:13.5px;text-align:center;margin-bottom:12px;line-height:1.7}
+.ok.show{display:block}
+.sendbtn{width:100%;padding:14px;border-radius:12px;background:var(--gold);color:#14100a;font-size:15.5px;font-weight:800;border:none;cursor:pointer;font-family:inherit;transition:background .25s,transform .15s}
+.sendbtn:hover{background:var(--gold2)}
+.sendbtn:active{transform:scale(.98)}
+.sendbtn:disabled{opacity:.6;cursor:wait}
+.note{color:var(--mut);font-size:12.5px;text-align:center;margin:14px 0 10px}
+.wafall{display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid rgba(37,211,102,.5);color:#5ee79a;border-radius:12px;padding:12px;font-weight:700;font-size:14px;transition:background .25s}
+.wafall:hover{background:rgba(37,211,102,.08)}
+@media(max-width:760px){.pdet .box{grid-template-columns:minmax(0,1fr)}}
+/* floating wa */
+.fwa{position:fixed;bottom:22px;inset-inline-end:22px;z-index:40;background:var(--green);color:#08130b;display:flex;align-items:center;gap:9px;padding:13px 22px;border-radius:999px;font-weight:800;font-size:14.5px;box-shadow:0 10px 30px rgba(37,211,102,.25);transition:transform .2s}
+.fwa:hover{transform:translateY(-3px)}
+</style>
+<style>
+/* ===== responsive ===== */
+@media(max-width:980px){
+  .cats{grid-template-columns:1fr;height:auto}
+  .catcard{height:230px}
+  .tgrid{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  nav.main{display:none}
+  .hacts .hbtn span{display:none}
+  .hacts .hbtn{padding:9px 12px}
+  .burger{display:flex}
+  .hero{min-height:78vh}
+  .hero .content{padding-top:70px}
+  section{padding:64px 0}
+  .toolbar{top:66px;padding:12px}
+  .hbar{height:66px}
+  .mmenu{inset:66px 0 auto 0}
+  .fgrid{grid-template-columns:1fr}
+  .pdet .desc{font-size:14px}
+  .pacts .btn{flex:1;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+<style>
+/* ===== faq ===== */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+.faq details[open]{border-color:rgba(214,179,74,.4)}
+.faq summary{padding:18px 20px;font-weight:700;font-size:15.5px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:color .25s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:22px;font-weight:400;line-height:1;transition:transform .3s;flex:none}
+.faq details[open] summary{color:var(--gold2)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:var(--mut);font-size:14px;line-height:1.9}
+/* ===== back to top ===== */
+.totop{position:fixed;bottom:22px;inset-inline-start:22px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--gold2);font-size:18px;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .3s,transform .3s,border-color .25s;cursor:pointer}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{border-color:var(--gold)}
+</style>
+<style>
+/* ===== luxury details ===== */
+.shead h2{position:relative;display:inline-block;padding-bottom:14px}
+.shead h2::after{content:"";position:absolute;bottom:0;inset-inline-start:0;width:54px;height:2px;background:linear-gradient(to left,var(--gold),transparent)}
+.sk{display:inline-flex;align-items:center;gap:10px}
+.sk::before,.sk::after{content:"";width:18px;height:1px;background:rgba(214,179,74,.5)}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 0 0}
+.divider::before,.divider::after{content:"";height:1px;width:120px;background:linear-gradient(to left,rgba(214,179,74,.35),transparent)}
+.divider::after{background:linear-gradient(to right,rgba(214,179,74,.35),transparent)}
+.divider i{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);opacity:.8}
+.chip .cnt{font-size:11px;opacity:.6;font-weight:400;margin-inline-start:2px}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="bar">
-    <div class="brand">
-      <span class="name">HUSSEIN</span>
-      <span class="tag">Dream • Design • Build</span>
-    </div>
-    <div class="actions">
-      <button class="btn btn-lang" id="langBtn" onclick="toggleLang()">EN</button>
-      <button class="btn btn-order" onclick="openOrder()" data-i18n="order">سجّل طلبك</button>
-      <a class="btn btn-call" href="tel:+201101751494">📞 <span data-i18n="call">اتصال</span></a>
-      <a class="btn btn-wa" id="topWa" href="#" target="_blank" rel="noopener">واتساب</a>
+<header id="header">
+  <div class="container hbar">
+    <a href="#" class="logo" data-ar="HUSSEIN" data-en="HUSSEIN">HUSSEIN<span style="color:var(--gold)">.</span></a>
+    <nav class="main">
+      <a href="#cars" data-ar="العربيات" data-en="Cars">العربيات</a>
+      <a href="#estate" data-ar="العقارات" data-en="Real Estate">العقارات</a>
+      <a href="#all" data-ar="كل المنتجات" data-en="All Products">كل المنتجات</a>
+      <a href="#" id="navOrder" data-ar="سجّل طلبك" data-en="Order Now">سجّل طلبك</a>
+      <a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
+    </nav>
+    <div class="hacts">
+      <a class="hbtn wa" href="https://wa.me/201101751494" target="_blank" rel="noopener">واتساب</a>
+      <a class="hbtn" href="tel:01101751494">📞 <span data-ar="اتصال" data-en="Call">اتصال</span></a>
+      <button class="hbtn gold" id="langBtn">EN</button>
+      <button class="burger" id="burger" aria-label="menu"><i></i><i></i><i></i></button>
     </div>
   </div>
 </header>
+<div class="mmenu" id="mmenu">
+  <a href="#cars" data-ar="العربيات" data-en="Cars">العربيات</a>
+  <a href="#estate" data-ar="العقارات" data-en="Real Estate">العقارات</a>
+  <a href="#all" data-ar="كل المنتجات" data-en="All Products">كل المنتجات</a>
+  <a href="#" id="mNavOrder" data-ar="سجّل طلبك" data-en="Order Now">سجّل طلبك</a>
+  <a href="#contact" data-ar="اتصل بنا" data-en="Contact">اتصل بنا</a>
+</div>
 
 <section class="hero">
-  <h1 data-i18n="hero">عربيات وعقارات <span>مميزة</span> في مكان واحد</h1>
-  <p data-i18n="heroSub">بصّ على كل المنتجات بالصور والأسعار، وأي حاجة تعجبك كلّمنا على طول</p>
-  <span class="count" id="countTxt"></span>
+  <img class="bgimg" src="images/188-1.jpg" alt="HUSSEIN luxury showcase">
+  <div class="shade"></div><div class="shade2"></div>
+  <div class="container content">
+    <span class="kicker" data-ar="HUSSEIN — سوق فاخر في مصر" data-en="HUSSEIN — Luxury Marketplace in Egypt">HUSSEIN — سوق فاخر في مصر</span>
+    <h1 data-html data-ar="فخامة <em>تليق بيك</em>، وكل حاجة في مكان واحد" data-en="Luxury that <em>matches your taste</em>, all in one place">فخامة <em>تليق بيك</em>، وكل حاجة في مكان واحد</h1>
+    <p data-ar="عربيات وعقارات ومنتجات مميزة مختارة بعناية، وأسعارها واضحة ومكتوبة قدامك. اتفرج براحتك، اختار اللي يعجبك، وسجّل طلبك في دقيقة." data-en="Hand-picked cars, real estate and premium products with clear prices. Browse, choose, and place your order in a minute.">عربيات وعقارات ومنتجات مميزة مختارة بعناية، وأسعارها واضحة ومكتوبة قدامك. اتفرج براحتك، اختار اللي يعجبك، وسجّل طلبك في دقيقة.</p>
+    <div class="cta">
+      <a href="#cars" class="btn btn-gold" data-ar="اتفرج على العربيات" data-en="Explore Cars">اتفرج على العربيات</a>
+      <a href="#estate" class="btn btn-ghost" data-ar="اتفرج على العقارات" data-en="Explore Real Estate">اتفرج على العقارات</a>
+    </div>
+  </div>
+  <div class="scrollhint" data-ar="انزل تحت" data-en="Scroll">انزل تحت</div>
 </section>
 
-<div class="filters">
-  <button class="chip active" data-cat="all" data-i18n="fAll">الكل</button>
-  <button class="chip" data-cat="cars" data-i18n="fCars">سيارات</button>
-  <button class="chip" data-cat="estate" data-i18n="fEstate">عقارات</button>
-  <button class="chip" data-cat="other" data-i18n="fOther">أخرى</button>
-  <div class="search"><input id="q" type="search" data-i18n-ph="search" placeholder="ابحث باسم المنتج..."></div>
-</div>
+<section id="cats">
+  <div class="container">
+    <div class="shead reveal">
+      <span class="sk" data-ar="الأقسام" data-en="CATEGORIES">الأقسام</span>
+      <h2 data-ar="اختار اللي يناسبك" data-en="Choose your world">اختار اللي يناسبك</h2>
+      <p data-ar="عربيات وعقارات ومنتجات مميزة، كلها تحت إيدك في مكان واحد." data-en="Cars, real estate and premium products, all in one place.">عربيات وعقارات ومنتجات مميزة، كلها تحت إيدك في مكان واحد.</p>
+    </div>
+    <div class="cats">
+      <a href="#all" class="catcard reveal" data-goto="cars">
+        <img src="images/183-1.jpg" alt="عربيات" loading="lazy"><div class="sh"></div>
+        <div class="cc">
+          <h3 data-ar="العربيات" data-en="Cars">العربيات</h3>
+          <p data-ar="موديلات حديثة وحالات ممتازة" data-en="Recent models in excellent condition">موديلات حديثة وحالات ممتازة</p>
+          <span class="go"><span data-ar="اتفرج" data-en="Explore">اتفرج</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
+        </div>
+      </a>
+      <a href="#all" class="catcard reveal" data-goto="estate">
+        <img src="images/161-1.jpg" alt="عقارات" loading="lazy"><div class="sh"></div>
+        <div class="cc">
+          <h3 data-ar="العقارات" data-en="Real Estate">العقارات</h3>
+          <p data-ar="شقق وأراضي في أماكن مميزة" data-en="Apartments and land in prime locations">شقق وأراضي في أماكن مميزة</p>
+          <span class="go"><span data-ar="اتفرج" data-en="Explore">اتفرج</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
+        </div>
+      </a>
+      <a href="#all" class="catcard reveal" data-goto="other">
+        <img src="images/125-1.jpg" alt="منتجات أخرى" loading="lazy"><div class="sh"></div>
+        <div class="cc">
+          <h3 data-ar="منتجات أخرى" data-en="More Products">منتجات أخرى</h3>
+          <p data-ar="قطع مميزة بره التصنيفات المعتادة" data-en="Unique pieces beyond the usual categories">قطع مميزة بره التصنيفات المعتادة</p>
+          <span class="go"><span data-ar="اتفرج" data-en="Explore">اتفرج</span> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5m6-6l-6 6 6 6"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
 
-<main class="grid" id="grid"></main>
+<div class="divider" aria-hidden="true"><i></i></div>
 
-<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
-  <div class="box">
-    <button class="close" onclick="closeModal()">✕</button>
-    <div class="gal-main"><img id="mImg" alt=""></div>
-    <div class="thumbs" id="mThumbs"></div>
-    <div class="detail">
-      <h2 id="mTitle"></h2>
-      <div class="price" id="mPrice"></div>
-      <div class="desc" id="mDesc"></div>
-      <div class="code" id="mCode"></div>
-      <div class="cta">
-        <button class="btn btn-order" id="mOrder" onclick=""></button>
-        <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener"></a>
-        <a class="btn btn-call" href="tel:+201101751494" id="mCall"></a>
+<section id="featured" style="padding-top:40px">
+  <div class="container">
+    <div class="shead reveal">
+      <span class="sk" data-ar="مختارات" data-en="FEATURED">مختارات</span>
+      <h2 data-ar="مختارات مميزة" data-en="Featured products">مختارات مميزة</h2>
+    </div>
+    <div class="grid" id="featGrid"></div>
+  </div>
+</section>
+
+<section id="all" style="padding-top:20px">
+  <div class="container">
+    <div class="shead reveal">
+      <span class="sk" data-ar="المعرض" data-en="SHOWROOM">المعرض</span>
+      <h2 data-ar="كل المنتجات" data-en="All products">كل المنتجات</h2>
+      <p data-ar="دوّر وفلتر بالقسم أو السعر، ورتّب النتايج على مزاجك." data-en="Search and filter by category or price, and sort the results your way.">دوّر وفلتر بالقسم أو السعر، ورتّب النتايج على مزاجك.</p>
+    </div>
+    <div class="toolbar reveal">
+      <div class="srch">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="q" data-ar-ph="دوّر بالاسم أو الماركة أو الموديل..." data-en-ph="Search by name, brand or model..." placeholder="دوّر بالاسم أو الماركة أو الموديل...">
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip on" data-c="" data-ar="الكل" data-en="All">الكل</button>
+        <button class="chip" data-c="cars" id="chipCars" data-ar="عربيات" data-en="Cars">عربيات <span class="cnt" id="cntCars"></span></button>
+        <button class="chip" data-c="estate" id="chipEstate" data-ar="عقارات" data-en="Real Estate">عقارات <span class="cnt" id="cntEstate"></span></button>
+        <button class="chip" data-c="other" data-ar="أخرى" data-en="Other">أخرى <span class="cnt" id="cntOther"></span></button>
+      </div>
+      <select class="tsel" id="priceSel">
+        <option value="" data-ar="كل الأسعار" data-en="All prices">كل الأسعار</option>
+        <option value="0-1000000" data-ar="أقل من مليون جنيه" data-en="Under 1M EGP">أقل من مليون جنيه</option>
+        <option value="1000000-3000000" data-ar="من 1 لـ 3 مليون جنيه" data-en="1M - 3M EGP">من 1 لـ 3 مليون جنيه</option>
+        <option value="3000000-6000000" data-ar="من 3 لـ 6 مليون جنيه" data-en="3M - 6M EGP">من 3 لـ 6 مليون جنيه</option>
+        <option value="6000000-999999999" data-ar="أكتر من 6 مليون جنيه" data-en="Over 6M EGP">أكتر من 6 مليون جنيه</option>
+      </select>
+      <select class="tsel" id="sortSel">
+        <option value="" data-ar="الأحدث" data-en="Newest">الأحدث</option>
+        <option value="asc" data-ar="السعر: من الأقل للأعلى" data-en="Price: low to high">السعر: من الأقل للأعلى</option>
+        <option value="desc" data-ar="السعر: من الأعلى للأقل" data-en="Price: high to low">السعر: من الأعلى للأقل</option>
+      </select>
+      <button class="clearf" id="clearF" data-ar="امسح الفلاتر" data-en="Clear filters">امسح الفلاتر</button>
+    </div>
+    <div class="rescount" id="resCount"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" data-ar="مفيش نتايج مطابقة. جرّب تغيّر البحث أو الفلاتر." data-en="No matching results. Try adjusting the search or filters.">مفيش نتايج مطابقة. جرّب تغيّر البحث أو الفلاتر.</div>
+  </div>
+</section>
+
+<div class="divider" aria-hidden="true"><i></i></div>
+
+<section class="trust" id="why">
+  <div class="container">
+    <div class="shead reveal">
+      <span class="sk" data-ar="لماذا HUSSEIN" data-en="WHY HUSSEIN">لماذا HUSSEIN</span>
+      <h2 data-ar="ليه تختار HUSSEIN؟" data-en="Why choose HUSSEIN?">ليه تختار HUSSEIN؟</h2>
+    </div>
+    <div class="tgrid">
+      <div class="titem reveal">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></div>
+        <h4 data-ar="كل حاجة قدامك" data-en="Everything in front of you">كل حاجة قدامك</h4>
+        <p data-ar="كل منتج بصوره وسعره وتفاصيله في صفحة واحدة واضحة." data-en="Every product with its photos, price and details on one clear page.">كل منتج بصوره وسعره وتفاصيله في صفحة واحدة واضحة.</p>
+      </div>
+      <div class="titem reveal">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/></svg></div>
+        <h4 data-ar="تنوع على مزاجك" data-en="Variety to your taste">تنوع على مزاجك</h4>
+        <p data-ar="عربيات وعقارات ومنتجات مميزة في مكان واحد." data-en="Cars, real estate and premium products in one place.">عربيات وعقارات ومنتجات مميزة في مكان واحد.</p>
+      </div>
+      <div class="titem reveal">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 11-4.4-7.7"/><path d="M21 3v6h-6"/></svg></div>
+        <h4 data-ar="رد سريع" data-en="Fast communication">رد سريع</h4>
+        <p data-ar="واتساب ومكالمات مباشرة، وبنرد عليك في أقرب وقت." data-en="Direct WhatsApp and calls, answered as soon as possible.">واتساب ومكالمات مباشرة، وبنرد عليك في أقرب وقت.</p>
+      </div>
+      <div class="titem reveal">
+        <div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4 data-ar="طلبك متسجل صح" data-en="Your order, properly logged">طلبك متسجل صح</h4>
+        <p data-ar="سجّل طلبك ببياناتك، وهنتواصل معاك نكمّل التفاصيل." data-en="Place your order with your details and we will contact you to complete it.">سجّل طلبك ببياناتك، وهنتواصل معاك نكمّل التفاصيل.</p>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<div class="modal" id="orderModal" style="z-index:110" onclick="if(event.target===this)closeOrder()">
-  <div class="box">
-    <button class="close" onclick="closeOrder()">✕</button>
-    <div class="of" id="orderFormView">
-      <h2 data-i18n="ofTitle">سجّل طلبك</h2>
-      <div class="sub" data-i18n="ofSub">سيب بياناتك وهنتواصل معاك في أقرب وقت</div>
-      <label data-i18n="ofName">الاسم الثلاثي</label>
-      <input type="text" id="ofName" autocomplete="name">
-      <label data-i18n="ofPhone">رقم الموبايل</label>
-      <input type="tel" id="ofPhone" placeholder="01xxxxxxxxx" autocomplete="tel" style="direction:ltr;text-align:end">
-      <label data-i18n="ofProduct">المنتج المطلوب</label>
-      <input type="text" id="ofProduct">
-      <div class="consent">
-        <input type="checkbox" id="ofConsent">
-        <span data-i18n="ofConsent">أوافق على استخدام بياناتي (الاسم ورقم الموبايل والمنتج المطلوب) للتواصل معايا بخصوص طلبي فقط، وممكن مشاركتها مع الجهة المسؤولة عن البيع لاستكمال الطلب.</span>
-      </div>
-      <div class="err" id="ofErr"></div>
-      <button class="btn btn-order submit" id="ofSubmit" onclick="submitOrder()" data-i18n="ofSend">إرسال الطلب</button>
+<div class="divider" aria-hidden="true"><i></i></div>
+
+<section id="faq" style="padding-top:40px">
+  <div class="container">
+    <div class="shead reveal">
+      <span class="sk" data-ar="أسئلة سريعة" data-en="FAQ">أسئلة سريعة</span>
+      <h2 data-ar="عندك سؤال؟" data-en="Got a question?">عندك سؤال؟</h2>
     </div>
-    <div class="of done" id="orderDoneView" style="display:none">
-      <div class="big">✅</div>
-      <h3 data-i18n="ofDoneT">طلبك وصل!</h3>
-      <p data-i18n="ofDoneP">هنتواصل معاك في أقرب وقت. لو حابب، تقدر تكمّل على واتساب:</p>
-      <a class="btn btn-wa" id="ofWa" href="#" target="_blank" rel="noopener">💬 واتساب</a>
+    <div class="faq reveal">
+      <details>
+        <summary data-ar="إزاي أطلب منتج؟" data-en="How do I order a product?">إزاي أطلب منتج؟</summary>
+        <p data-ar="اختار المنتج اللي عاجبك ودوس «سجّل طلبك»، اكتب اسمك الثلاثي ورقم موبايلك، وهنتواصل معاك لاستكمال الطلب." data-en="Pick the product you like, tap &quot;Place order&quot;, enter your full name and mobile number, and we will contact you to complete the order.">اختار المنتج اللي عاجبك ودوس «سجّل طلبك»، اكتب اسمك الثلاثي ورقم موبايلك، وهنتواصل معاك لاستكمال الطلب.</p>
+      </details>
+      <details>
+        <summary data-ar="أقدر أكلمكم إزاي؟" data-en="How can I reach you?">أقدر أكلمكم إزاي؟</summary>
+        <p data-ar="اتصال أو واتساب على الرقم 01101751494 وهنرد عليك." data-en="Call or WhatsApp us on 01101751494 and we will answer.">اتصال أو واتساب على الرقم 01101751494 وهنرد عليك.</p>
+      </details>
+      <details>
+        <summary data-ar="فين أشوف صور وتفاصيل المنتج؟" data-en="Where can I see product photos and details?">فين أشوف صور وتفاصيل المنتج؟</summary>
+        <p data-ar="دوس على أي منتج وهتفتحلك صفحة فيها كل الصور والتفاصيل والسعر، وتقدر تطلب أو تستفسر من نفس الصفحة." data-en="Tap any product to open its full gallery, details and price, and you can order or ask from the same page.">دوس على أي منتج وهتفتحلك صفحة فيها كل الصور والتفاصيل والسعر، وتقدر تطلب أو تستفسر من نفس الصفحة.</p>
+      </details>
     </div>
   </div>
-</div>
+</section>
 
-<footer>
-  <div class="name">HUSSEIN</div>
-  <div data-i18n="foot">للحجز والاستفسار اتصل أو ابعت واتساب على</div>
-  <div class="phone">0110 175 1494</div>
-  <div style="margin-top:8px;font-size:12px">Dream • Design • Build</div>
+<footer id="contact">
+  <div class="container">
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="logo" style="margin-bottom:14px">HUSSEIN<span style="color:var(--gold)">.</span></div>
+        <p data-ar="سوق مصري فاخر للعربيات والعقارات والمنتجات المميزة. اتفرج براحتك، اختار بثقة، وسجّل طلبك في دقيقة." data-en="An Egyptian luxury marketplace for cars, real estate and premium products. Browse calmly, choose confidently, and order in a minute.">سوق مصري فاخر للعربيات والعقارات والمنتجات المميزة. اتفرج براحتك، اختار بثقة، وسجّل طلبك في دقيقة.</p>
+      </div>
+      <div>
+        <h5 data-ar="الصفحات" data-en="Pages">الصفحات</h5>
+        <ul>
+          <li><a href="#cars" data-ar="العربيات" data-en="Cars">العربيات</a></li>
+          <li><a href="#estate" data-ar="العقارات" data-en="Real Estate">العقارات</a></li>
+          <li><a href="#all" data-ar="كل المنتجات" data-en="All products">كل المنتجات</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 data-ar="تواصل معنا" data-en="Contact">تواصل معنا</h5>
+        <ul>
+          <li><a href="tel:01101751494" style="direction:ltr;display:inline-block">01101751494</a></li>
+          <li><a href="https://wa.me/201101751494" target="_blank" rel="noopener" data-ar="واتساب" data-en="WhatsApp">واتساب</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fcopy">
+      <span>© 2026 HUSSEIN. <span data-ar="كل الحقوق محفوظة." data-en="All rights reserved.">كل الحقوق محفوظة.</span></span>
+      <span data-ar="اتعمل بحب في مصر" data-en="Made with love in Egypt">اتعمل بحب في مصر</span>
+    </div>
+  </div>
 </footer>
 
-<a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener">💬 واتساب</a>
+<button class="totop" id="toTop" aria-label="back to top">↑</button>
+
+<a class="fwa" href="https://wa.me/201101751494?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9" target="_blank" rel="noopener">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6c-.2.2-.4.4-.2.8.2.4 1 1.6 2.1 2.6 1.4 1.3 2.6 1.6 3 1.8.4.2.6.2.8-.1l1-1.2c.2-.3.5-.2.8-.1l2 1c.3.1.5.2.6.4 0 .1 0 .7-.2 1.2z"/></svg>
+  <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
+</a>
+
+<div class="pdet" id="pdet">
+  <div class="box">
+    <button class="x" id="pX">×</button>
+    <div class="pgal">
+      <div class="pmain">
+        <span class="pcount" id="pCount">1/1</span>
+        <img id="pMain" src="" alt="">
+      </div>
+      <div class="pthumbs" id="pThumbs"></div>
+    </div>
+    <div class="pinfo">
+      <div class="pcat" id="pCat"></div>
+      <h3 id="pTitle"></h3>
+      <div class="pprice" id="pPrice"></div>
+      <div class="desc" id="pDesc"></div>
+      <div class="pacts">
+        <button class="btn btn-gold" id="pOrderBtn" data-ar="سجّل طلبك" data-en="Place order">سجّل طلبك</button>
+        <a class="btn btn-ghost" id="pWa" target="_blank" rel="noopener" data-ar="استفسر واتساب" data-en="Ask on WhatsApp">استفسر واتساب</a>
+        <a class="btn btn-ghost" href="tel:01101751494" data-ar="اتصل بينا" data-en="Call us">اتصل بينا</a>
+        <button class="btn btn-ghost" id="pShare" data-ar="شارك المنتج" data-en="Share product">شارك المنتج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="omodal" id="omodal">
+  <div class="box">
+    <button class="x" id="oX">×</button>
+    <div class="oprod" id="oProd"></div>
+    <div class="fld">
+      <label data-ar="الاسم الثلاثي" data-en="Full name (three parts)">الاسم الثلاثي</label>
+      <input id="fName" data-ar-ph="مثال: أحمد محمد علي" data-en-ph="e.g. Ahmed Mohamed Ali" placeholder="مثال: أحمد محمد علي" autocomplete="name">
+    </div>
+    <div class="fld">
+      <label data-ar="رقم الموبايل" data-en="Mobile number">رقم الموبايل</label>
+      <input id="fPhone" inputmode="tel" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:start" autocomplete="tel">
+    </div>
+    <label class="consent">
+      <input type="checkbox" id="fConsent">
+      <span data-ar="أوافق على استخدام بياناتي للتواصل معي بخصوص الطلب، وقد تُشارك مع الجهة المسؤولة عن البيع." data-en="I agree that my details may be used to contact me about this order and may be shared with the party responsible for the sale.">أوافق على استخدام بياناتي للتواصل معي بخصوص الطلب، وقد تُشارك مع الجهة المسؤولة عن البيع.</span>
+    </label>
+    <div class="err" id="oErr"></div>
+    <div class="ok" id="oOk" data-ar="✓ تمام! طلبك اتسجل بنجاح، وهنتواصل معاك في أقرب وقت." data-en="✓ Your order was placed successfully! We will contact you soon.">✓ تمام! طلبك اتسجل بنجاح، وهنتواصل معاك في أقرب وقت.</div>
+    <button class="sendbtn" id="oSend" data-ar="أكّد الطلب" data-en="Confirm order">أكّد الطلب</button>
+    <div class="note" data-ar="أو كلمنا على طول واتساب:" data-en="Or contact us directly on WhatsApp:">أو كلمنا على طول واتساب:</div>
+    <a class="wafall" id="oWa" href="https://wa.me/201101751494" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5.1-1.3A10 10 0 1012 2z"/></svg>
+      01101751494
+    </a>
+  </div>
+</div>
 
 <script>
-const PHONE = '201101751494';
-const PHONE_SHOW = '01101751494';
-const GFORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSe9Wk2De2jlM9f6gjXUB4mQW3G_dqHdV9C2Xj11-ji3EY_WuQ/formResponse';
-const GFORM_ENTRIES = { name:'entry.1562205059', phone:'entry.1609702725', product:'entry.1956117431' };
 const PRODUCTS = [{"id": 192, "title": "Mercedes Glc300 2026", "price": "5,500,000", "desc": "Mercedes Glc300 Amg Nigh package 4 Matic Model 2026 20,000Km 2000Cc 255Hp Headup display Voice control Keyless entry Start engine Wireless charging Apple CarPlay W android auto كراسي تسخين وميموري فتحة سقف بانوراما امبينت لايت سماعات برومستر تكيف 4 زون شنطة كهرباء جنوط 20 انش استيراد عليها بروتكشن رخصه 4/2029 مرور قنا", "cat": "cars", "imgs": ["images/192-1.jpg", "images/192-2.jpg", "images/192-3.jpg", "images/192-4.jpg", "images/192-5.jpg", "images/192-6.jpg", "images/192-7.jpg", "images/192-8.jpg", "images/192-9.jpg", "images/192-10.jpg", "images/192-11.jpg", "images/192-12.jpg", "images/192-13.jpg", "images/192-14.jpg", "images/192-15.jpg"]}, {"id": 191, "title": "RENAULT MEGANE", "price": "875,000", "desc": "RENAULT MEGANE Dynamic Model 2023 130,000Km 1600Cc 115Hp Keyless entry Start engine Apple CarPlay W android auto Abs w Ebd تكيف خلفي ومخارج شواحن شاشة 7 بوصه جنوط 16 انش حساسات ركن اماميه وخلفيه لون اسود وفرش اسود رخصه 6/2029 القاهرة الجديدة", "cat": "cars", "imgs": ["images/191-1.jpg", "images/191-2.jpg", "images/191-3.jpg", "images/191-4.jpg", "images/191-5.jpg", "images/191-6.jpg", "images/191-7.jpg", "images/191-8.jpg", "images/191-9.jpg", "images/191-10.jpg", "images/191-11.jpg", "images/191-12.jpg", "images/191-13.jpg"]}, {"id": 190, "title": "Mercedes Gla200", "price": "3,250,000", "desc": "Mercedes Gla200 Amg Heavy loaded Model 2026 9,000Km 1400cc turbo 163Hp Head up display Keyless entry Start engine Wireless charging فتحة سقف بانوراما كراسي كهرباء وميموري كراسي تسخين امبينت لايت سماعات برومستر جنوط 20 انش شنطه كهرباء استيراد رخصه 8/2028مرور العجوزه عليها بروتكشين", "cat": "cars", "imgs": ["images/190-1.jpg", "images/190-2.jpg", "images/190-3.jpg", "images/190-4.jpg", "images/190-5.jpg", "images/190-6.jpg", "images/190-7.jpg", "images/190-8.jpg", "images/190-9.jpg", "images/190-10.jpg", "images/190-11.jpg", "images/190-12.jpg", "images/190-13.jpg", "images/190-14.jpg", "images/190-15.jpg"]}, {"id": 189, "title": "Mercedes Glc 300 2027", "price": "6,300,000", "desc": "Mercedes Glc 300 4Matic Amg Zeroo Model 2027 2000Cc Turbo 255Hp 295Nm Start engine Keyless entry Wireless charging Apple CarPlay W android auto Cruise Control Traction Control Voice Control فتحة سقف بانوراما كراسي كهرباء وميموري كراسي تسخين سماعات برومستر امينت لايت بلس هيدب ديسبلاي تكيف 4 زون شنطه كهرباء جنوط 19 انش", "cat": "cars", "imgs": ["images/189-1.jpg", "images/189-2.jpg", "images/189-3.jpg", "images/189-4.jpg", "images/189-5.jpg", "images/189-6.jpg", "images/189-7.jpg", "images/189-8.jpg", "images/189-9.jpg", "images/189-10.jpg", "images/189-11.jpg", "images/189-12.jpg", "images/189-13.jpg", "images/189-14.jpg"]}, {"id": 188, "title": "Porsche macan T", "price": "5,500,000", "desc": "Porsche macan T Wakel Model 2026 18,000Km 2000Cc Turbo 265Hp Traction Control Cruise Control Start engine key Keyless entry Apple CarPlay w android Auto فتحة سقف بانوراما كراسي تسخين كراسي كهرباء وميموري شنطه كهرباء تكيف خلفي ومخارج شواحن جنوط 21 انش رخصه 10/2028 مرور التجمع عليها طبقه حمايه", "cat": "cars", "imgs": ["images/188-1.jpg", "images/188-2.jpg", "images/188-3.jpg", "images/188-4.jpg", "images/188-5.jpg", "images/188-6.jpg", "images/188-7.jpg", "images/188-8.jpg", "images/188-9.jpg", "images/188-10.jpg", "images/188-11.jpg", "images/188-12.jpg", "images/188-13.jpg", "images/188-14.jpg", "images/188-15.jpg", "images/188-16.jpg", "images/188-17.jpg", "images/188-18.jpg"]}, {"id": 187, "title": "Kia X ceed", "price": "1,380,000", "desc": "Kia X ceed Model 2024 25,000Km 1500cc turbo 160Hp Start engine Keyless entry Apple CarPlay W android auto Voice control سقف بانوراما تكيف خلفي شنطة كهرباء مخارج شواحن اماميه وخلفيه جنوط 18 انش لون اخضر فرش اسود رخصة 8/2027مرور النزهه", "cat": "cars", "imgs": ["images/187-1.jpg", "images/187-2.jpg", "images/187-3.jpg", "images/187-4.jpg", "images/187-5.jpg", "images/187-6.jpg", "images/187-7.jpg", "images/187-8.jpg", "images/187-9.jpg", "images/187-10.jpg", "images/187-11.jpg", "images/187-12.jpg", "images/187-13.jpg", "images/187-14.jpg", "images/187-15.jpg"]}, {"id": 183, "title": "Bmw M850i", "price": "6,500,000", "desc": "Bmw M850i Convertible Model 2020 27,000Km 4,400Cc twin turbo 530Hp. V8 750Nm Wireless charger Paddle shift Drive mode Adaptive control Keyless entry Bowers&wilkins sound system هيدب ديسبلاي امبينت لايت كراسي كهرباء وميموري كراسي تسخين شنطة كهرباء جنوط 20 انش وكيل. صيانات توكيل رخصه 5/2027 القاهرة الجديدة لون اسود فرش احمر", "cat": "cars", "imgs": ["images/183-1.jpg", "images/183-2.jpg", "images/183-3.jpg", "images/183-4.jpg", "images/183-5.jpg", "images/183-6.jpg", "images/183-7.jpg", "images/183-8.jpg", "images/183-9.jpg", "images/183-10.jpg", "images/183-11.jpg", "images/183-12.jpg", "images/183-13.jpg"]}, {"id": 182, "title": "Range Rover Discovery", "price": "4,500,000", "desc": "Range Rover sport Discovery P300e hybrid Model 2025 3,000Km 1500Cc turbo 300Hp Start engine Keyless entry Wireless charging Apple CarPlay W android auto Lane assistant Voice control Merdian sound system فتحة سقف بانوراما تكيف خلفي كراسي تسخين كراسي كهرباء وميموري مخارج شواحن اماميه وخلفيه شنطه كهرباء جنوط 20 انش شنطه كهرباء لون جراي فرش اسود", "cat": "cars", "imgs": ["images/182-1.jpg", "images/182-2.jpg", "images/182-3.jpg", "images/182-4.jpg", "images/182-5.jpg", "images/182-6.jpg", "images/182-7.jpg", "images/182-8.jpg", "images/182-9.jpg", "images/182-10.jpg", "images/182-11.jpg", "images/182-12.jpg", "images/182-13.jpg", "images/182-14.jpg", "images/182-15.jpg", "images/182-16.jpg", "images/182-17.jpg", "images/182-18.jpg"]}, {"id": 178, "title": "Range Rover Evoque", "price": "4,250,000", "desc": "Range Rover Evoque P160 Hoxton Edition Wakel Model 2026 Zeroo Fully loaded 1500cc turbo 160HP Keyless entery voice assist Wireless charger Adaptive Cruise Control Active Brake Assist Meridian sound system سقف بانوراما بالكامل جنوط 20 انش كراسي كهرباء وميموري هيدب ديسبلاي تكيف خلفي شنطه كهرباء كاميرا 360 سينسور 360 لون ناردو جراي فرش اوف وايت", "cat": "cars", "imgs": ["images/178-1.jpg", "images/178-2.jpg", "images/178-3.jpg", "images/178-4.jpg", "images/178-5.jpg", "images/178-6.jpg", "images/178-7.jpg", "images/178-8.jpg", "images/178-9.jpg", "images/178-10.jpg", "images/178-11.jpg", "images/178-12.jpg", "images/178-13.jpg", "images/178-14.jpg"]}, {"id": 175, "title": "Jeep Cherokee", "price": "4,900,000", "desc": "Jeep Cherokee limited Model 2024 Wakel 1,700Km 3600Cc V6 Drive: 4x4 Drive mode Cruise control Traction control Voice Control Keyless entry Start engine 7seats Apple CarPlay w Android auto كراسي كهرباء وميموري كراسي تسخين طاره تسخين سقف بانوراما جنوط 20انش سامعات Alpine تكيف خلفي لون كحلي فرش اسود رخصه لحد 3/", "cat": "cars", "imgs": ["images/175-1.jpg", "images/175-2.jpg", "images/175-3.jpg", "images/175-4.jpg", "images/175-5.jpg", "images/175-6.jpg", "images/175-7.jpg", "images/175-8.jpg", "images/175-9.jpg", "images/175-10.jpg", "images/175-11.jpg", "images/175-12.jpg", "images/175-13.jpg"]}, {"id": 171, "title": "Jeep Cherokee limited", "price": "4,900,000", "desc": "Model 2024 12,000Km 3600Cc V6 Drive: 4x4 Drive mode Cruise control Traction control Voice Control Keyless entry Start engine 7seats Apple CarPlay w Android auto كراسي كهرباء وميموري كراسي تسخين طاره تسخين سقف بانوراما جنوط 20انش سامعات Alpine كراسي جلد فبريكا بالكامل مرور المقطم", "cat": "cars", "imgs": ["images/171-1.jpg", "images/171-2.jpg", "images/171-3.jpg", "images/171-4.jpg", "images/171-5.jpg", "images/171-6.jpg", "images/171-7.jpg", "images/171-8.jpg", "images/171-9.jpg", "images/171-10.jpg", "images/171-11.jpg", "images/171-12.jpg", "images/171-13.jpg", "images/171-14.jpg", "images/171-15.jpg", "images/171-16.jpg"]}, {"id": 166, "title": "Range Rover Evoque", "price": "4,250,000", "desc": "Range Rover Evoque P160 R-Dynamic Hoxton Edition Wakel Model 2026 Zeroo Fully loaded 1500cc turbo 160HP Keyless entery voice assist Wireless charger Adaptive Cruise Control Active Brake Assist Meridian sound system سقف بانوراما بالكامل جنوط 20 انش كراسي كهرباء وميموري هيدب ديسبلاي تكيف خلفي شنطه كهرباء كاميرا 360 سينسور 360 لون اسود فرش اوف وايت في اسود", "cat": "cars", "imgs": ["images/166-1.jpg", "images/166-2.jpg", "images/166-3.jpg", "images/166-4.jpg", "images/166-5.jpg", "images/166-6.jpg", "images/166-7.jpg", "images/166-8.jpg", "images/166-9.jpg", "images/166-10.jpg", "images/166-11.jpg", "images/166-12.jpg", "images/166-13.jpg", "images/166-14.jpg", "images/166-15.jpg", "images/166-16.jpg"]}, {"id": 161, "title": "شقة بكمبوند الرحاب", "price": "8,500,000", "desc": "مجموعة 11 بجانب السوق القديم 136 متر دور ارضي ثلاث غرف نوم ثلاث حمامات غرفه مستر بالحمام والدريسنج تشطيب الترا سوبر لوكس جاهزه استلام فوري وتنازل في طلعت مصطفي", "cat": "estate", "imgs": ["images/161-1.jpg", "images/161-2.jpg", "images/161-3.jpg", "images/161-4.jpg", "images/161-5.jpg", "images/161-6.jpg", "images/161-7.jpg", "images/161-8.jpg", "images/161-9.jpg", "images/161-10.jpg", "images/161-11.jpg"]}, {"id": 158, "title": "Mercedes Benz Glc43", "price": "8,250,000", "desc": "AMG Night package Model 2026 Zeroo 2000Cc turbocharged 421Hp 500 Nm Torque Bucket seat Keyless entry Burmester®️ Sound Apple CarPlay and Android Auto. 4MATIC+ All-Wheel Drive سقف بانوراما هيدب ديسبلاي تكيف 4 زون كراسي تسخين وميموري جنوط 21 انش كاميرا 360° لون اسود فرش اسود", "cat": "cars", "imgs": ["images/158-1.jpg", "images/158-2.jpg", "images/158-3.jpg", "images/158-4.jpg", "images/158-5.jpg", "images/158-6.jpg", "images/158-7.jpg", "images/158-8.jpg", "images/158-9.jpg", "images/158-10.jpg", "images/158-11.jpg", "images/158-12.jpg", "images/158-13.jpg", "images/158-14.jpg"]}, {"id": 157, "title": "Porsche Cayenne coupe", "price": "8,000,000", "desc": "Porsche Cayenne coupe Model 2024 41,000Km 3.0-liter turbocharged V6 348Hp Apple CarPlay and Android Auto Keyless entry Bose sound system Lane change Assist سقف بانوراما بالكامل كراسي تسخين وميموري تكيف خلفي شنطه كهرباء جنوط 21انش كاميرا 360° لون ناردو جراي فرش احمر عليها طبقه حمايه", "cat": "cars", "imgs": ["images/157-1.jpg", "images/157-2.jpg", "images/157-3.jpg", "images/157-4.jpg", "images/157-5.jpg", "images/157-6.jpg", "images/157-7.jpg", "images/157-8.jpg", "images/157-9.jpg", "images/157-10.jpg", "images/157-11.jpg", "images/157-12.jpg", "images/157-13.jpg"]}, {"id": 156, "title": "Range Rover sport", "price": "11,250,000", "desc": "Range Rover sport P 360 SE Model 2026 Zero 3.0-liter turbocharged 355Hp Air suspension blind spot assist Lane assist Meridian sound system Keyless entry Wireless Charging ابواب شفط هيدب ديسبلاي تكيف 4 زون سقف بانوراما كراسي كهرباء امامية وخلفيه كراسي تسخين و ميموري شنطه كهرباء شاشه 13 انش ثلاجه جنوط 22انش كاميرا 360° Borasco grey X Burgundy", "cat": "cars", "imgs": ["images/156-1.jpg", "images/156-2.jpg", "images/156-3.jpg", "images/156-4.jpg", "images/156-5.jpg", "images/156-6.jpg", "images/156-7.jpg", "images/156-8.jpg", "images/156-9.jpg", "images/156-10.jpg", "images/156-11.jpg", "images/156-12.jpg", "images/156-13.jpg"]}, {"id": 154, "title": "Bestune NAT Pro", "price": "1,000,000", "desc": "Bestune NAT Pro Model 2025 Zeroo 163 Hp Drive mode Cruise control Traction Control تحكم بالطاره جنوط 17 انش تكيف خلفي باب خلفي أوتوماتيك مدي البطاريه 425كم في الشاحنه شحن سريع Dc لون ابيض فرش اسود السعر شامل - محطة شحن منزلي - ضمان ٦ سنين علي البطارية من الوكيل - ضمان ٣ سنين علي السيارة من مركز صيانة معتمد من الوكيل", "cat": "cars", "imgs": ["images/154-1.jpg", "images/154-2.jpg", "images/154-3.jpg", "images/154-4.jpg", "images/154-5.jpg", "images/154-6.jpg", "images/154-7.jpg", "images/154-8.jpg", "images/154-9.jpg", "images/154-10.jpg", "images/154-11.jpg", "images/154-12.jpg", "images/154-13.jpg", "images/154-14.jpg", "images/154-15.jpg", "images/154-16.jpg", "images/154-17.jpg"]}, {"id": 152, "title": "Mercedes A200 Hatchback", "price": "2,350,000", "desc": "Mercedes A200 Hatchback AMG facelift Model 2024 66,000Km 1400Cc turbo 164 Hp Night package Keyless entry Rear Camera 180P arking sensors LED high performance سقف بانوراما امبينت لايت جنوط 19 انش وايرليس تشارجر لون سلفر فرش اسود رخصه سنتين لة", "cat": "cars", "imgs": ["images/152-1.jpg", "images/152-2.jpg", "images/152-3.jpg", "images/152-4.jpg", "images/152-5.jpg", "images/152-6.jpg", "images/152-7.jpg", "images/152-8.jpg", "images/152-9.jpg", "images/152-10.jpg", "images/152-11.jpg", "images/152-12.jpg", "images/152-13.jpg"]}, {"id": 146, "title": "porsche macan t", "price": "6,000,000", "desc": "porsche macan t Zerooo Model 2026 Wakil 2000cc turbo 261 hp Adaptive air suspension Start engine Keyless entry Panoramic roof كراسي ميموري وتسخين جنوط اسبايدر 20 انش تكيف خلفي لون اسود فرش احمر", "cat": "cars", "imgs": ["images/146-1.jpg", "images/146-2.jpg", "images/146-3.jpg", "images/146-4.jpg", "images/146-5.jpg", "images/146-6.jpg", "images/146-7.jpg", "images/146-8.jpg", "images/146-9.jpg"]}, {"id": 141, "title": "Mercedes GLE 450", "price": "7,000,000", "desc": "4-Matic AMG Model 2026 Zero وكيل سماعات بروميستر", "cat": "cars", "imgs": ["images/141-1.jpg", "images/141-2.jpg", "images/141-3.jpg", "images/141-4.jpg", "images/141-5.jpg", "images/141-6.jpg", "images/141-7.jpg", "images/141-8.jpg"]}, {"id": 140, "title": "قطعه ارض بالشيخ زايد", "price": "50,000,000", "desc": "كومبوند الخمائل الهضبه مساحه الارض 585 متر", "cat": "estate", "imgs": ["images/140-1.jpg", "images/140-2.jpg", "images/140-3.jpg", "images/140-4.jpg", "images/140-5.jpg", "images/140-6.jpg", "images/140-7.jpg", "images/140-8.jpg"]}, {"id": 137, "title": "Mercedes E200", "price": "6,100,000", "desc": "Exclusive Model 2026 Fully loaded Zeroo تريبل اسكرين", "cat": "cars", "imgs": ["images/137-1.jpg", "images/137-2.jpg", "images/137-3.jpg", "images/137-4.jpg", "images/137-5.jpg", "images/137-6.jpg", "images/137-7.jpg", "images/137-8.jpg", "images/137-9.jpg", "images/137-10.jpg", "images/137-11.jpg", "images/137-12.jpg"]}, {"id": 128, "title": "Mercedes V300", "price": "6,850,000", "desc": "Exclusive LWB Model 2026 Zero 2000Cc 237Hp 9-Speed Auto", "cat": "cars", "imgs": ["images/128-1.jpg", "images/128-2.jpg", "images/128-3.jpg", "images/128-4.jpg", "images/128-5.jpg", "images/128-6.jpg", "images/128-7.jpg", "images/128-8.jpg", "images/128-9.jpg", "images/128-10.jpg", "images/128-11.jpg", "images/128-12.jpg"]}, {"id": 125, "title": "Can-Am Ryker", "price": "600,000", "desc": "Model 2023 900cc 20000km 3clinder Automatic CVT 82Hp", "cat": "other", "imgs": ["images/125-1.jpg", "images/125-2.jpg", "images/125-3.jpg", "images/125-4.jpg", "images/125-5.jpg", "images/125-6.jpg", "images/125-7.jpg", "images/125-8.jpg", "images/125-9.jpg", "images/125-10.jpg"]}, {"id": 116, "title": "Apartment at zed east", "price": "15,500,000", "desc": "Under market price Bua 165 sqm Garden 80 sqm 3 bedrooms", "cat": "estate", "imgs": ["images/116-1.jpg"]}, {"id": 115, "title": "Townhouse Solana West", "price": "27,000,000", "desc": "🏡 Townhouse for Sale in Solana West, developed by Ora Development. 📍 Location: New Zayed City, part of West Cairo, Egypt. ✨ Unit Details: •Type: *Townhouse Corner* • Built-up Area: 249 sqm • Land Area: 366 sqm • Garden Area: 74 sqm مساحه الارض 366 متر مساحه المباني 249 متر الجاردن 74 متر المقدم :17,290,000 متبقي 9,709,000 اقساط ربع سنوي بقيمه 416,000 علي خمس سنين استلام", "cat": "estate", "imgs": ["images/115-1.jpg"]}, {"id": 111, "title": "Mercedes GLS 580 Black", "price": "9,900,000", "desc": "Model 2026 Zeroo 4000cc V8 510hp وكيل", "cat": "cars", "imgs": ["images/111-1.jpg", "images/111-2.jpg", "images/111-3.jpg", "images/111-4.jpg", "images/111-5.jpg", "images/111-6.jpg", "images/111-7.jpg", "images/111-8.jpg", "images/111-9.jpg", "images/111-10.jpg"]}, {"id": 110, "title": "2026 Mercedes GLE53 AMG", "price": "8,700,000", "desc": "Model 2026 Zero وكيل 3000cc AMG 6 Cylinders 429 HP", "cat": "cars", "imgs": ["images/110-1.jpg", "images/110-2.jpg", "images/110-3.jpg", "images/110-4.jpg", "images/110-5.jpg", "images/110-6.jpg", "images/110-7.jpg", "images/110-8.jpg", "images/110-9.jpg"]}, {"id": 109, "title": "Mercedes Cla 200", "price": "3,000,000", "desc": "Mercedes Cla 200 Model 2026 Zero 1300cc turbo 163 Hp وكيل كراسي كهرباء وميموري امبينت لايت سقف بانوراما جنوط 18انش لون اسود فرش اسود", "cat": "cars", "imgs": ["images/109-1.jpg", "images/109-2.jpg", "images/109-3.jpg", "images/109-4.jpg", "images/109-5.jpg", "images/109-6.jpg", "images/109-7.jpg", "images/109-8.jpg", "images/109-9.jpg", "images/109-10.jpg"]}, {"id": 91, "title": "Jaguar F-pace", "price": "4,500,000", "desc": "R-dynamic Model 2024 14000km 2000cc Hp 246 P300 Wakel MTI", "cat": "cars", "imgs": ["images/91-1.jpg", "images/91-2.jpg", "images/91-3.jpg", "images/91-4.jpg", "images/91-5.jpg", "images/91-6.jpg", "images/91-7.jpg", "images/91-8.jpg", "images/91-9.jpg", "images/91-10.jpg", "images/91-11.jpg"]}, {"id": 74, "title": "شقة في مدينتي", "price": "4,200,000", "desc": "شقة في مدينتي B 12 الدور الارضي مساحة : 92متر ٢غرف نوم +رسيبشن قطعتين+حمام ومطبخ باقي عليها 4 اقساط سنوية بقيمة 1,600,000 كل سنة 400الف اجمالي الشقه بعد الاقساط 5,800,000 استلام فورى", "cat": "estate", "imgs": ["images/74-1.jpg", "images/74-2.jpg", "images/74-3.jpg", "images/74-4.jpg", "images/74-5.jpg", "images/74-6.jpg", "images/74-7.jpg", "images/74-8.jpg", "images/74-9.jpg", "images/74-10.jpg", "images/74-11.jpg", "images/74-12.jpg"]}, {"id": 21, "title": "محل ميراج", "price": "85,000,000", "desc": "الميراچ مول التجمع الاول علي طريق السويس الدور الارضي مساحه ٢٥٧ متر واجهه ٢١ متر", "cat": "estate", "imgs": ["images/21-1.jpg", "images/21-2.jpg", "images/21-3.jpg", "images/21-4.jpg", "images/21-5.jpg", "images/21-6.jpg", "images/21-7.jpg", "images/21-8.jpg", "images/21-9.jpg", "images/21-10.jpg", "images/21-11.jpg"]}, {"id": 20, "title": "عيادة بيڤيرلي هيلز", "price": "9,200,000", "desc": "الشيخ زايد Wmc beverly hills sheikh zayed ٧٠ متر غرفتين و حمام", "cat": "estate", "imgs": ["images/20-1.jpg", "images/20-2.jpg", "images/20-3.jpg", "images/20-4.jpg", "images/20-5.jpg", "images/20-6.jpg", "images/20-7.jpg", "images/20-8.jpg"]}];
-
-const I18N = {
-  ar: {call:'اتصال', hero:'عربيات وعقارات <span>مميزة</span> في مكان واحد', heroSub:'بصّ على كل المنتجات بالصور والأسعار، وأي حاجة تعجبك كلّمنا على طول',
-    fAll:'الكل', fCars:'سيارات', fEstate:'عقارات', fOther:'أخرى', search:'ابحث باسم المنتج...',
-    count:n=>n+' منتج متاح', details:'التفاصيل والصور', interested:t=>'أنا مهتم بـ '+t,
-    askOnWa:'اسأل على واتساب', callNow:'اتصل دلوقتي', foot:'للحجز والاستفسار اتصل أو ابعت واتساب على',
-    code:c=>'كود المنتج: '+c, empty:'مفيش نتائج مطابقة', egp:'جنيه',
-    catNames:{cars:'سيارة', estate:'عقار', other:'أخرى'},
-    order:'سجّل طلبك', ofTitle:'سجّل طلبك', ofSub:'سيب بياناتك وهنتواصل معاك في أقرب وقت', ofName:'الاسم الثلاثي',
-    ofPhone:'رقم الموبايل', ofProduct:'المنتج المطلوب', ofSend:'إرسال الطلب', ofDoneT:'طلبك وصل!',
-    ofConsent:'أوافق على استخدام بياناتي (الاسم ورقم الموبايل والمنتج المطلوب) للتواصل معايا بخصوص طلبي فقط، وممكن مشاركتها مع الجهة المسؤولة عن البيع لاستكمال الطلب.',
-    ofDoneP:'هنتواصل معاك في أقرب وقت. لو حابب، تقدر تكمّل على واتساب:',
-    errName:'اكتب اسمك الثلاثي', errPhone:'اكتب رقم موبايل صحيح (01xxxxxxxxx)', errProduct:'اكتب المنتج المطلوب',
-    errConsent:'لازم توافق على استخدام البيانات عشان نقدر نتواصل معاك', errSend:'حصلت مشكلة في الإرسال. جرّب تاني أو ابعتلنا واتساب.'},
-  en: {call:'Call', hero:'Selected <span>cars & properties</span> in one place', heroSub:'Browse every product with photos and prices, and contact us directly',
-    fAll:'All', fCars:'Cars', fEstate:'Properties', fOther:'Other', search:'Search by name...',
-    count:n=>n+' items available', details:'Details & photos', interested:t=>"I'm interested in "+t,
-    askOnWa:'Ask on WhatsApp', callNow:'Call now', foot:'For booking and inquiries call or WhatsApp',
-    code:c=>'Product code: '+c, empty:'No matching results', egp:'EGP',
-    catNames:{cars:'Car', estate:'Property', other:'Other'},
-    order:'Place a request', ofTitle:'Place your request', ofSub:'Leave your details and we will contact you shortly', ofName:'Full name (three parts)',
-    ofPhone:'Mobile number', ofProduct:'Requested product', ofSend:'Send request', ofDoneT:'Request received!',
-    ofConsent:'I agree that my data (name, mobile number and requested product) will be used only to contact me about my request and may be shared with the party responsible for the sale to complete it.',
-    ofDoneP:'We will contact you soon. You can also continue on WhatsApp:',
-    errName:'Please enter your full three-part name', errPhone:'Enter a valid mobile number (01xxxxxxxxx)', errProduct:'Enter the requested product',
-    errConsent:'Please accept the data-use consent so we can contact you', errSend:'Something went wrong. Please try again or message us on WhatsApp.'}
-};
-let lang = 'ar';
-let cat = 'all';
-let query = '';
-
-const grid = document.getElementById('grid');
-const $ = id => document.getElementById(id);
-
-function waLink(msg){ return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg); }
-
-function t(k){ return I18N[lang][k]; }
-
-function render(){
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
-  document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPh); });
-  $('countTxt').textContent = t('count')(PRODUCTS.length);
-  $('langBtn').textContent = lang==='ar' ? 'EN' : 'عربي';
-  const hello = lang==='ar' ? 'أهلاً، عايز أسأل عن المنتجات المتاحة' : 'Hello, I would like to ask about the available items';
-  $('topWa').href = waLink(hello); $('floatWa').href = waLink(hello);
-  draw();
+(function(){
+"use strict";
+var lang = localStorage.getItem('hs-lang') || 'ar';
+try{var _ql=new URLSearchParams(location.search).get('lang');if(_ql==='en'||_ql==='ar')lang=_ql;}catch(e){}
+var state = {q:'', cat:'', pr:'', sort:''};
+var grid=document.getElementById('grid'), featGrid=document.getElementById('featGrid'),
+    resCount=document.getElementById('resCount'), emptyEl=document.getElementById('empty'),
+    qInput=document.getElementById('q'), priceSel=document.getElementById('priceSel'),
+    sortSel=document.getElementById('sortSel'), chips=document.querySelectorAll('#chips .chip');
+function priceNum(p){return parseInt(String(p).replace(/[^\d]/g,''),10)||0;}
+function fmt(p){return priceNum(p).toLocaleString('en-US')+' <small>'+(lang==='ar'?'جنيه':'EGP')+'</small>';}
+function t(ar,en){return lang==='ar'?ar:en;}
+function catName(c){return c==='cars'?t('سيارات','Cars'):c==='estate'?t('عقارات','Real Estate'):t('أخرى','Other');}
+var FEATURED = (function(){
+  var by={};
+  PRODUCTS.forEach(function(p){ if(!by[p.cat]||priceNum(p.price)>priceNum(by[p.cat].price)) by[p.cat]=p; });
+  var order=['cars','estate','other'], out=[];
+  order.forEach(function(c){ if(by[c]) out.push(by[c]); });
+  return out;
+})();
+function cardHTML(p,feat){
+  var imgs=p.imgs, dots='';
+  if(imgs.length>1){ for(var i=0;i<imgs.length;i++) dots+='<i data-i="'+i+'"'+(i===0?' class="on"':'')+'></i>'; }
+  return '<article class="pcard reveal" data-id="'+p.id+'">'
+    +'<div class="pslide">'
+    +'<img src="'+imgs[0]+'" alt="'+p.title.replace(/"/g,'')+'" loading="lazy">'
+    +(imgs.length>1?'<button class="pnav prev" aria-label="prev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button><button class="pnav next" aria-label="next"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button><div class="dots">'+dots+'</div>':'')
+    +(feat?'<span class="pbadge">'+t('مميز','Featured')+'</span>':'')
+    +'</div>'
+    +'<div class="pbody">'
+    +'<div class="pcat">'+catName(p.cat)+'</div>'
+    +'<h3>'+p.title+'</h3>'
+    +'<div class="pprice">'+fmt(p.price)+'</div>'
+    +'<div class="pacts"><button class="pbtn" data-view="'+p.id+'">'+t('عرض التفاصيل','Details')+'</button><button class="pbtn gold" data-order="'+p.id+'">'+t('سجّل طلبك','Order')+'</button></div>'
+    +'</div></article>';
 }
-
-function matches(p){
-  if (cat!=='all' && p.cat!==cat) return false;
-  if (query && !p.title.toLowerCase().includes(query)) return false;
-  return true;
-}
-
-function draw(){
-  grid.innerHTML = '';
-  const list = PRODUCTS.filter(matches);
-  if(!list.length){ grid.innerHTML = '<div class="empty">'+t('empty')+'</div>'; return; }
-  for(const p of list){
-    const el = document.createElement('div');
-    el.className = 'card';
-    el.onclick = ()=>openModal(p.id);
-    el.innerHTML =
-      '<div class="ph"><img loading="lazy" src="'+p.imgs[0]+'" alt=""></div>'+
-      '<div class="info">'+
-        '<span class="cat">'+t('catNames')[p.cat]+'</span>'+
-        '<h3>'+esc(p.title)+'</h3>'+
-        '<div class="price">'+p.price+' '+t('egp')+'</div>'+
-        '<div class="more"><b>'+t('details')+'</b> ←</div>'+
-      '</div>';
-    grid.appendChild(el);
-  }
-}
-
-function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
-
-function openModal(id){
-  const p = PRODUCTS.find(x=>x.id===id);
-  if(!p) return;
-  $('mTitle').textContent = p.title;
-  $('mPrice').textContent = p.price+' '+t('egp');
-  $('mDesc').textContent = p.desc;
-  $('mCode').textContent = t('code')('#'+p.id);
-  const msg = t('interested')(p.title)+' (#'+p.id+')';
-  $('mWa').textContent = '💬 '+t('askOnWa'); $('mWa').href = waLink(msg);
-  $('mOrder').textContent = '📝 '+t('order'); $('mOrder').onclick = ()=>openOrder(p);
-  $('mCall').textContent = '📞 '+t('callNow')+': '+PHONE_SHOW;
-  const main = $('mImg'), th = $('mThumbs');
-  th.innerHTML = '';
-  const setMain = i => { main.src=p.imgs[i];
-    [...th.children].forEach((c,j)=>c.classList.toggle('sel', j===i)); };
-  p.imgs.forEach((src,i)=>{
-    const im = document.createElement('img');
-    im.loading='lazy'; im.src=src;
-    im.onclick=()=>setMain(i);
-    th.appendChild(im);
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  var list=PRODUCTS.filter(function(p){
+    if(state.cat&&p.cat!==state.cat)return false;
+    if(q&&p.title.toLowerCase().indexOf(q)<0&&p.desc.toLowerCase().indexOf(q)<0)return false;
+    if(state.pr){var a=state.pr.split('-').map(Number),v=priceNum(p.price); if(v<a[0]||v>a[1])return false;}
+    return true;
   });
+  if(state.sort==='asc')list.sort(function(a,b){return priceNum(a.price)-priceNum(b.price);});
+  else if(state.sort==='desc')list.sort(function(a,b){return priceNum(b.price)-priceNum(a.price);});
+  return list;
+}
+function render(){
+  var list=filtered();
+  grid.innerHTML=list.map(function(p){return cardHTML(p,false);}).join('');
+  emptyEl.classList.toggle('show',!list.length);
+  resCount.textContent=t('بنعرضلك '+list.length+' من '+PRODUCTS.length+' منتج','Showing '+list.length+' of '+PRODUCTS.length+' products');
+  featGrid.innerHTML=FEATURED.map(function(p){return cardHTML(p,true);}).join('');
+  bindCards(); observeReveals();
+}
+function bindCards(){
+  document.querySelectorAll('.pcard').forEach(function(card){
+    var img=card.querySelector('.pslide img'), dots=card.querySelectorAll('.dots i'), cur=0;
+    var id=card.getAttribute('data-id'), p=PRODUCTS.filter(function(x){return String(x.id)===String(id);})[0];
+    function go(i){cur=(i+p.imgs.length)%p.imgs.length; img.src=p.imgs[cur]; dots.forEach(function(d,j){d.classList.toggle('on',j===cur);});}
+    var pv=card.querySelector('.pnav.prev'),nx=card.querySelector('.pnav.next');
+    if(pv)pv.onclick=function(e){e.stopPropagation();go(cur-1);};
+    if(nx)nx.onclick=function(e){e.stopPropagation();go(cur+1);};
+    card.querySelectorAll('.dots i').forEach(function(d){d.onclick=function(e){e.stopPropagation();go(+d.getAttribute('data-i'));};});
+    var imgWrap=card.querySelector('.pslide img');
+    imgWrap.style.cursor='pointer';
+    imgWrap.onclick=function(){openProduct(p);};
+    card.querySelector('.pbody h3').onclick=function(){openProduct(p);};
+  });
+  document.querySelectorAll('[data-view]').forEach(function(b){b.onclick=function(){openProduct(byId(b.getAttribute('data-view')));};});
+  document.querySelectorAll('[data-order]').forEach(function(b){b.onclick=function(){openOrder(byId(b.getAttribute('data-order')));};});
+}
+function byId(id){return PRODUCTS.filter(function(x){return String(x.id)===String(id);})[0];}
+/* ===== product modal ===== */
+var pdet=document.getElementById('pdet'), pMain=document.getElementById('pMain'),
+    pThumbs=document.getElementById('pThumbs'), pCount=document.getElementById('pCount'), curProd=null;
+function openProduct(p){
+  curProd=p;
+  document.getElementById('pCat').textContent=catName(p.cat);
+  document.getElementById('pTitle').textContent=p.title;
+  document.getElementById('pPrice').innerHTML=fmt(p.price);
+  document.getElementById('pDesc').textContent=p.desc;
+  document.getElementById('pWa').href='https://wa.me/201101751494?text='+encodeURIComponent(t('عايز أسأل عن: ','I am asking about: ')+p.title+' - '+priceNum(p.price).toLocaleString('en-US')+' EGP');
   setMain(0);
-  $('modal').classList.add('open');
-  document.body.style.overflow='hidden';
+  pThumbs.innerHTML=p.imgs.map(function(s,i){return '<img src="'+s+'" data-i="'+i+'"'+(i===0?' class="on"':'')+' alt="">';}).join('');
+  pThumbs.querySelectorAll('img').forEach(function(im){im.onclick=function(){setMain(+im.getAttribute('data-i'));};});
+  pdet.classList.add('open'); document.body.style.overflow='hidden';
+  if(history.replaceState)history.replaceState(null,'','#p='+p.id);
 }
-function closeModal(){ $('modal').classList.remove('open'); document.body.style.overflow=''; }
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
-
-document.querySelectorAll('.chip').forEach(c=>{
-  c.onclick=()=>{ document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
-    c.classList.add('active'); cat=c.dataset.cat; draw(); };
-});
-$('q').addEventListener('input', e=>{ query=e.target.value.trim().toLowerCase(); draw(); });
-
-function toggleLang(){ lang = lang==='ar' ? 'en' : 'ar'; render(); }
-
-/* ===== order form ===== */
-let orderProduct = null;
+function setMain(i){
+  if(!curProd)return;
+  curProd._i=i;
+  pMain.src=curProd.imgs[i];
+  pCount.textContent=(i+1)+'/'+curProd.imgs.length;
+  pThumbs.querySelectorAll('img').forEach(function(im,j){im.classList.toggle('on',j===i);});
+}
+function closeProduct(){pdet.classList.remove('open');document.body.style.overflow='';if(history.replaceState)history.replaceState(null,' ',location.pathname+location.search);}
+document.getElementById('pX').onclick=closeProduct;
+pdet.addEventListener('click',function(e){if(e.target===pdet)closeProduct();});
+document.getElementById('pOrderBtn').onclick=function(){closeProduct();openOrder(curProd);};
+/* ===== order modal ===== */
+var omodal=document.getElementById('omodal'), oProd=document.getElementById('oProd'),
+    fName=document.getElementById('fName'), fPhone=document.getElementById('fPhone'),
+    fConsent=document.getElementById('fConsent'), oErr=document.getElementById('oErr'),
+    oOk=document.getElementById('oOk'), oSend=document.getElementById('oSend'), oWa=document.getElementById('oWa'), oCur=null;
 function openOrder(p){
-  orderProduct = p || null;
-  $('orderFormView').style.display=''; $('orderDoneView').style.display='none';
-  $('ofErr').textContent='';
-  $('ofProduct').value = p ? (p.title+' (#'+p.id+')') : '';
-  $('orderModal').classList.add('open');
+  oCur=p||null; oErr.textContent=''; oOk.classList.remove('show'); oSend.style.display='';
+  fName.value=''; fPhone.value=''; fConsent.checked=false;
+  oProd.innerHTML=p?('<img src="'+p.imgs[0]+'" alt=""><div><b>'+p.title+'</b><div class="pprice" style="font-size:17px">'+fmt(p.price)+'</div></div>'):'';
+  oWa.href='https://wa.me/201101751494?text='+encodeURIComponent(t('عايز أسجل طلب','I want to place an order')+(p?': '+p.title:''));
+  omodal.classList.add('open'); document.body.style.overflow='hidden';
 }
-function closeOrder(){ $('orderModal').classList.remove('open'); }
-
-function submitOrder(){
-  const name = $('ofName').value.trim();
-  const phone = $('ofPhone').value.trim().replace(/[\s-]/g,'');
-  const product = $('ofProduct').value.trim();
-  const err = $('ofErr');
-  if (name.split(/\s+/).filter(Boolean).length < 3){ err.textContent = t('errName'); return; }
-  if (!/^(\+?20)?01[0-9]{9}$/.test(phone)){ err.textContent = t('errPhone'); return; }
-  if (!product){ err.textContent = t('errProduct'); return; }
-  if (!$('ofConsent').checked){ err.textContent = t('errConsent'); return; }
-  err.textContent = '';
-  $('ofSubmit').disabled = true;
-  const body = new URLSearchParams();
-  body.set(GFORM_ENTRIES.name, name);
-  body.set(GFORM_ENTRIES.phone, phone);
-  body.set(GFORM_ENTRIES.product, product);
-  const done = ok => {
-    $('ofSubmit').disabled = false;
-    if (!ok){ err.textContent = t('errSend'); return; }
-    const msg = (lang==='ar' ? 'طلب جديد من الموقع:\nالاسم: ' : 'New website request:\nName: ')
-      + name + '\n' + (lang==='ar'?'الموبايل: ':'Phone: ') + phone + '\n' + (lang==='ar'?'المنتج: ':'Product: ') + product;
-    $('ofWa').href = waLink(msg);
-    $('orderFormView').style.display='none'; $('orderDoneView').style.display='';
-  };
-  fetch(GFORM_URL, { method:'POST', mode:'no-cors', body })
-    .then(()=>done(true))
-    .catch(()=>{
-      try {
-        const f = document.createElement('form');
-        f.method='POST'; f.action=GFORM_URL; f.target='hidden_if'; f.style.display='none';
-        for (const k of Object.values(GFORM_ENTRIES)){
-          const i = document.createElement('input'); i.name=k;
-          i.value = body.get(k); f.appendChild(i);
-        }
-        const ifr = document.createElement('iframe'); ifr.name='hidden_if'; ifr.style.display='none';
-        document.body.appendChild(ifr); document.body.appendChild(f); f.submit();
-        done(true);
-      } catch(e){ done(false); }
-    });
+function closeOrder(){omodal.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('oX').onclick=closeOrder;
+omodal.addEventListener('click',function(e){if(e.target===omodal)closeOrder();});
+document.getElementById('navOrder').onclick=function(e){e.preventDefault();openOrder(null);};
+document.getElementById('mNavOrder').onclick=function(e){e.preventDefault();closeMenu();openOrder(null);};
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLSe9Wk2De2jlM9f6gjXUB4mQW3G_dqHdV9C2Xj11-ji3EY_WuQ/formResponse';
+oSend.onclick=function(){
+  var name=fName.value.trim().replace(/\s+/g,' '), phone=fPhone.value.trim();
+  if(name.split(' ').length<3){oErr.textContent=t('اكتب اسمك ثلاثي لو سمحت.','Please enter your full name (three parts).');return;}
+  if(!/^01[0-9]{9}$/.test(phone)){oErr.textContent=t('اكتب رقم موبايل مصري صحيح (11 رقم ويبدأ بـ 01).','Please enter a valid Egyptian mobile number (11 digits starting with 01).');return;}
+  if(!fConsent.checked){oErr.textContent=t('لازم توافق على استخدام بياناتك للتواصل بخصوص الطلب.','Please agree to the use of your details for order contact.');return;}
+  oErr.textContent=''; oSend.disabled=true;
+  var fd=new FormData();
+  fd.append('entry.1562205059',name);
+  fd.append('entry.1609702725',phone);
+  fd.append('entry.1956117431',oCur?oCur.title:t('طلب عام من الموقع','General order from the website'));
+  fetch(FORM,{method:'POST',mode:'no-cors',body:fd}).then(function(){
+    oSend.style.display='none'; oOk.classList.add('show'); oSend.disabled=false;
+    setTimeout(function(){closeOrder();},2600);
+  }).catch(function(){
+    oSend.disabled=false;
+    oErr.textContent=t('حصلت مشكلة أثناء الإرسال. جرّب تاني أو كلمنا واتساب.','Something went wrong. Try again or contact us on WhatsApp.');
+  });
+};
+/* ===== filters ===== */
+qInput.addEventListener('input',function(){state.q=qInput.value;render();});
+priceSel.onchange=function(){state.pr=priceSel.value;render();};
+sortSel.onchange=function(){state.sort=sortSel.value;render();};
+chips.forEach(function(c){c.onclick=function(){chips.forEach(function(x){x.classList.remove('on');});c.classList.add('on');state.cat=c.getAttribute('data-c');render();};});
+document.getElementById('clearF').onclick=function(){
+  state={q:'',cat:'',pr:'',sort:''}; qInput.value=''; priceSel.value=''; sortSel.value='';
+  chips.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-c')==='');});
+  render();
+};
+document.querySelectorAll('[data-goto]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var c=a.getAttribute('data-goto');
+    chips.forEach(function(x){x.classList.toggle('on',x.getAttribute('data-c')===c);});
+    state.cat=c; render();
+    document.getElementById('all').scrollIntoView({behavior:'smooth'});
+  });
+});
+/* ===== language ===== */
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.body.style.fontFamily=lang==='ar'?"'Cairo',sans-serif":"'Inter','Cairo',sans-serif";
+  document.querySelectorAll('[data-ar]').forEach(function(el){if(el.hasAttribute('data-html'))el.innerHTML=el.getAttribute('data-'+lang);else el.textContent=el.getAttribute('data-'+lang);});
+  document.querySelectorAll('[data-ar-ph]').forEach(function(el){el.placeholder=el.getAttribute('data-'+lang+'-ph');});
+  document.getElementById('langBtn').textContent=lang==='ar'?'EN':'عربي';
+  render();
 }
-
-render();
-if (location.hash.indexOf('#p=')===0){ openModal(parseInt(location.hash.slice(3),10)); }
+document.getElementById('langBtn').onclick=function(){lang=lang==='ar'?'en':'ar';localStorage.setItem('hs-lang',lang);applyLang();};
+/* ===== chrome ===== */
+var header=document.getElementById('header'), mmenu=document.getElementById('mmenu'), burger=document.getElementById('burger');
+addEventListener('scroll',function(){header.classList.toggle('scrolled',scrollY>20);},{passive:true});
+function closeMenu(){mmenu.classList.remove('open');burger.classList.remove('on');}
+burger.onclick=function(){mmenu.classList.toggle('open');burger.classList.toggle('on');};
+mmenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
+/* ===== reveals ===== */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+function observeReveals(){document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el);});}
+/* share + keys + totop */
+document.getElementById('pShare').onclick=function(){
+  if(!curProd)return;
+  var url=location.origin+location.pathname+'#p='+curProd.id;
+  var b=this, o=t('شارك المنتج','Share product');
+  var done=function(){b.textContent=t('اللينك اتنسخ ✓','Link copied ✓');setTimeout(function(){b.textContent=o;},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
+  else{var i=document.createElement('input');i.value=url;document.body.appendChild(i);i.select();try{document.execCommand('copy');}catch(e){}i.remove();done();}
+};
+addEventListener('keydown',function(e){
+  if(pdet.classList.contains('open')){
+    if(e.key==='Escape')closeProduct();
+    else if(e.key==='ArrowLeft')setMain((curProd._i||0)+1);
+    else if(e.key==='ArrowRight')setMain((curProd._i||0)-1);
+  }else if(omodal.classList.contains('open')&&e.key==='Escape')closeOrder();
+});
+var toTop=document.getElementById('toTop');
+addEventListener('scroll',function(){toTop.classList.toggle('show',scrollY>600);},{passive:true});
+toTop.onclick=function(){scrollTo({top:0,behavior:'smooth'});};
+var _cc={cars:0,estate:0,other:0};
+PRODUCTS.forEach(function(p){_cc[p.cat]=(_cc[p.cat]||0)+1;});
+var _ce=document.getElementById('cntCars');if(_ce)_ce.textContent=_cc.cars;
+var _cs=document.getElementById('cntEstate');if(_cs)_cs.textContent=_cc.estate;
+var _co=document.getElementById('cntOther');if(_co)_co.textContent=_cc.other;
+/* ===== boot ===== */
+applyLang();
+var m=location.hash.match(/#p=(\d+)/);
+if(m){var p=byId(m[1]);if(p)openProduct(p);}
+})();
 </script>
 </body>
 </html>
